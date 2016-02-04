@@ -1,4 +1,4 @@
-build
 *.iml
 .gradle
 .idea
+build
