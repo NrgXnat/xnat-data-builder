@@ -16,15 +16,15 @@ targetCompatibility = 1.7
 repositories {
     mavenLocal()
     maven {
-        url 'http://maven.xnat.org/libs-release'
+        url 'http://nrgxnat.artifactoryonline.com/nrgxnat/libs-release'
         name 'XNAT Release Repository'
     }
     maven {
-        url 'http://maven.xnat.org/libs-snapshot'
+        url 'http://nrgxnat.artifactoryonline.com/nrgxnat/libs-snapshot'
         name 'XNAT Snapshot Repository'
     }
     maven {
-        url 'http://maven.xnat.org/ext-release'
+        url 'http://nrgxnat.artifactoryonline.com/nrgxnat/ext-release'
         name 'XNAT External Release Repository'
     }
     mavenCentral()
@@ -35,7 +35,7 @@ dependencies {
     compile gradleApi()
     compile localGroovy()
 
-    compile "org.nrg.xdat:tasks:1.7.0-20160127.024207-1"
+    compile "org.nrg.xdat:tasks:${nrgVersion}"
     compile("org.nrg.xdat:core:${nrgVersion}") {
         exclude group: '*'
     }
@@ -87,9 +87,9 @@ publishing {
                 password repoPassword
             }
             if (project.version.endsWith('-SNAPSHOT')) {
-                url "http://maven.xnat.org/libs-snapshot-local"
+                url "http://nrgxnat.artifactoryonline.com/nrgxnat/libs-snapshot-local"
             } else {
-                url "http://maven.xnat.org/libs-release-local"
+                url "http://nrgxnat.artifactoryonline.com/nrgxnat/libs-release-local"
             }
         }
         ivy {
@@ -100,11 +100,10 @@ publishing {
                 password repoPassword
             }
             if (project.version.endsWith('-SNAPSHOT')) {
-                url "http://maven.xnat.org/libs-snapshot-local"
+                url "http://nrgxnat.artifactoryonline.com/nrgxnat/libs-snapshot-local"
             } else {
-                url "http://maven.xnat.org/libs-release-local"
+                url "http://nrgxnat.artifactoryonline.com/nrgxnat/libs-release-local"
             }
         }
     }
 }
-

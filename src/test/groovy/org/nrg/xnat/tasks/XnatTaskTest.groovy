@@ -1,8 +1,10 @@
-package org.nrg.xnat.build
+package org.nrg.xnat.tasks
 
 import org.junit.Test
 import org.gradle.testfixtures.ProjectBuilder
 import org.gradle.api.Project
+import org.nrg.xnat.tasks.XnatTask
+
 import static org.junit.Assert.*
 
 class XnatTaskTest {

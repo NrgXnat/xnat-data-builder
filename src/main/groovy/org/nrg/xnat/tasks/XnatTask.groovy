@@ -1,4 +1,4 @@
-package org.nrg.xnat.build
+package org.nrg.xnat.tasks
 
 import org.gradle.api.DefaultTask
 import org.gradle.api.tasks.TaskAction
@@ -33,7 +33,6 @@ import java.util.regex.Pattern
         <arg value="${xdat.project.db.user}"/>
         <arg value="-dbPassword"/>
         <arg value="${xdat.project.db.password}"/>
-
  */
 
 class XnatTask extends DefaultTask {
@@ -52,17 +51,10 @@ class XnatTask extends DefaultTask {
 
         Reflections reflections = new Reflections(builder)
         Set<String> classes = reflections.getResources(Pattern.compile(".*\\.java"))
-        // def log = Paths.get("/Users/rherrick/work/output.log").toFile()
-        // if (!log.parentFile.exists()) {
-        //     log.parentFile.mkdirs()
-        // }
-        // def logWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(log, false)))
-        // logWriter.println "Found ${classes.size()} classes"
 
         classes.each { clazz ->
             def reader = new BufferedReader(new InputStreamReader(getClass().getResourceAsStream("/${clazz}")))
             def output = destination.resolve(clazz - ~/templates\/java\//).toFile()
-            // logWriter.println "Trying to write ${output.absolutePath}"
 
             if (!output.parentFile.exists()) {
                 output.parentFile.mkdirs()
@@ -74,7 +66,5 @@ class XnatTask extends DefaultTask {
             reader?.close()
             writer.close()
         }
-
-        // logWriter.close()
     }
 }
