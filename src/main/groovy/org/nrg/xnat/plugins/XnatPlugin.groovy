@@ -12,5 +12,10 @@ class XnatPlugin implements Plugin<Project> {
         project.tasks.withType(JavaCompile) { def JavaCompile task ->
             task.dependsOn xnat
         }
+        project.afterEvaluate {
+            xnat.actions.each { action ->
+                action.execute(xnat)
+            }
+        }
     }
 }
