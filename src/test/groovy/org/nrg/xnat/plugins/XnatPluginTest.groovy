@@ -11,7 +11,7 @@ class XnatPluginTest {
     @Test
     public void xnatPluginAddsXnatTaskToProject() {
         Project project = ProjectBuilder.builder().build()
-        project.pluginManager.apply 'org.nrg.xnat.build'
+        project.pluginManager.apply XnatPlugin
 
         assertTrue(project.tasks.xnat instanceof XnatTask)
     }
