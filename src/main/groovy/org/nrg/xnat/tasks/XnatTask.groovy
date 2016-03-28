@@ -1,70 +1,52 @@
 package org.nrg.xnat.tasks
 
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+
+import org.apache.commons.io.FileUtils;
 import org.gradle.api.DefaultTask
 import org.gradle.api.tasks.TaskAction
-import org.reflections.Reflections
-import org.reflections.scanners.ResourcesScanner
-import org.reflections.util.ClasspathHelper
-import org.reflections.util.ConfigurationBuilder
-
-import java.nio.file.Paths
-import java.util.regex.Pattern
-
-/*
- * Need to handle these args:
- *
- * <arg value="-xdir"/>
-        <arg value="${basedir}"/>
-        <arg value="-javaDir"/>
-        <arg value="${basedir}/projects/${xdat.project.name}/src/java"/>
-        <arg value="-templateDir"/>
-        <arg value="${basedir}/projects/${xdat.project.name}/src/base-templates/screens"/>
-        <arg value="-project"/>
-        <arg value="${xdat.project.name}"/>
-        <arg value="-e"/>
-        <arg value="ALL"/>
-        <arg value="-skipXDAT"/>
-        <arg value="true"/>
-        <arg value="-displayDocs"/>
-        <arg value="true"/>
-        <arg value="-dbUrl"/>
-        <arg value="${xdat.project.db.connection.string}"/>
-        <arg value="-dbUsername"/>
-        <arg value="${xdat.project.db.user}"/>
-        <arg value="-dbPassword"/>
-        <arg value="${xdat.project.db.password}"/>
- */
+import org.nrg.xft.generators.GenerateResources
 
 class XnatTask extends DefaultTask {
-    @SuppressWarnings("GroovyUnusedDeclaration")
     @TaskAction
-    def process() {
-        // def String[] args = ["-xdir", "~"]
-        // final GenerateJavaFile worker = new GenerateJavaFile(args);
-        //
-        def destination = Paths.get(project.projectDir.absolutePath, "src/generated/java")
-        destination.toFile().mkdirs()
-
-        def builder = new ConfigurationBuilder()
-        builder.setUrls(ClasspathHelper.forPackage("templates.java"))
-        builder.setScanners(new ResourcesScanner())
-
-        Reflections reflections = new Reflections(builder)
-        Set<String> classes = reflections.getResources(Pattern.compile(".*\\.java"))
-
-        classes.each { clazz ->
-            def reader = new BufferedReader(new InputStreamReader(getClass().getResourceAsStream("/${clazz}")))
-            def output = destination.resolve(clazz - ~/templates\/java\//).toFile()
-
-            if (!output.parentFile.exists()) {
-                output.parentFile.mkdirs()
-            }
-            def writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(output, false)))
-            reader?.eachLine { line ->
-                writer.println line
-            }
-            reader?.close()
-            writer.close()
-        }
+    def process() {		
+		//where schema are located
+		def source = new File(project.projectDir.absolutePath, "src/main/resources")
+		
+		if(!(new File(source,"schemas")).exists()){
+			System.out.println("No schemas found to generate resources for");
+		}else{
+			//where content is generated to.
+			def templates = new File(project.projectDir.absolutePath, "src/generated/resources/META-INF/resources/base-templates/screens")
+			def beanDir = new File(project.projectDir.absolutePath, "src/beans/java")
+			def beanPropsDir = new File(project.projectDir.absolutePath, "src/beans/resources")
+			def java = new File(project.projectDir.absolutePath, "src/generated/java")
+			def destSchemas= new File(project.projectDir.absolutePath,"src/generated/resources/schemas")
+			
+			//delete generated resources if they exist
+			if(java.exists()){
+				FileUtils.deleteDirectory(java);
+			}
+			if(beanDir.exists()){
+				FileUtils.deleteDirectory(beanDir);
+			}
+			if(templates.exists()){
+				FileUtils.deleteDirectory(templates);
+			}
+			if(destSchemas.exists()){
+				FileUtils.deleteDirectory(destSchemas);
+			}
+			
+			//copy schemas to destination (including display docs if they are there)
+			FileUtils.copyDirectory(new File(source,"schemas"), destSchemas)			
+			
+			//where customized classes are defined (like customized Base*.java)
+			def srcControlDir = new File(project.projectDir.absolutePath, "src/main/java")
+			
+			//generate the resources in the destination
+			GenerateResources generator = new GenerateResources(project.name, new File(project.projectDir.absolutePath,"src/generated/resources").getAbsolutePath(), java.getAbsolutePath(), templates.getAbsolutePath(), srcControlDir.getAbsolutePath(), beanDir.getAbsolutePath(), beanPropsDir.getAbsolutePath());
+			generator.process();
+		}
     }
 }
