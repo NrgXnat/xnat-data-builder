@@ -4,13 +4,13 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.Task
 import org.gradle.api.tasks.compile.JavaCompile
-import org.nrg.xnat.tasks.XnatTask
+import org.nrg.xnat.tasks.XnatDataBuilderTask
 
-class XnatPlugin implements Plugin<Project> {
+class XnatDataBuilderPlugin implements Plugin<Project> {
     void apply(Project project) {
-        def Task xnat = project.task('xnat', type: XnatTask)
+        def Task xnatDataBuilder = project.task('xnatDataBuilder', type: XnatDataBuilderTask)
         project.tasks.withType(JavaCompile) { def JavaCompile task ->
-            task.dependsOn xnat
+            task.dependsOn xnatDataBuilder
         }
     }
 }
