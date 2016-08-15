@@ -5,12 +5,18 @@ import org.gradle.api.Project
 import org.gradle.api.Task
 import org.gradle.api.tasks.compile.JavaCompile
 import org.nrg.xnat.tasks.XnatDataBuilderTask
+import org.nrg.xnat.tasks.XnatPluginInfoTask
 
 class XnatDataBuilderPlugin implements Plugin<Project> {
     void apply(Project project) {
         def Task xnatDataBuilder = project.task('xnatDataBuilder', type: XnatDataBuilderTask)
-        project.tasks.withType(JavaCompile) { def JavaCompile task ->
-            task.dependsOn xnatDataBuilder
+        def Task xnatPluginInfo = project.task('xnatPluginInfo', type: XnatPluginInfoTask)
+
+        project.tasks.withType(JavaCompile) { def JavaCompile compile ->
+            compile.dependsOn xnatDataBuilder
+            compile.doLast {
+                xnatPluginInfo.execute()
+            }
         }
     }
 }

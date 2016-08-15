@@ -103,7 +103,9 @@ dependencies {
     compile("org.nrg:framework:${vXnat}") {
         exclude group: '*'
     }
-    
+
+    compile "org.eclipse.jgit:org.eclipse.jgit:4.4.1.201607150455-r"
+
     compile "org.reflections:reflections:0.9.10"
     compile "javax.servlet:javax.servlet-api:3.1.0"
 
@@ -136,7 +138,9 @@ dependencies {
     runtime "org.springframework.ldap:spring-ldap-core:2.0.4.RELEASE"
 
     runtime "commons-configuration:commons-configuration:1.5"
-    runtime "stratum:stratum:1.0"
+    runtime("stratum:stratum:1.0") {
+        exclude group: "xml-apis"
+    }
 
     testCompile 'junit:junit:4.12'
 }
