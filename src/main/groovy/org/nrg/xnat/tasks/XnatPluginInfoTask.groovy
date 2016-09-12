@@ -41,13 +41,18 @@ class XnatPluginInfoTask extends DefaultTask {
         if (hasProperty("BUILD_NUMBER")) {
             properties."xnat.plugin.build.number" = properties.getProperty("BUILD_NUMBER")
         }
-        def revision = gitRevision(project)
-        if (revision) {
-            properties."xnat.plugin.build.commit" = revision
-        }
-        def remote = gitRemote(project)
-        if (remote) {
-            properties."xnat.plugin.build.repo" = remote
+        try {
+            def revision = gitRevision(project)
+            if (revision) {
+                properties."xnat.plugin.build.commit" = revision
+            }
+            def remote = gitRemote(project)
+            if (remote) {
+                properties."xnat.plugin.build.repo" = remote
+            }
+        } catch (IllegalArgumentException e) {
+            // TODO: Would be nice to add support for remote and revision from Mercurial, e.g.: https://bitbucket.org/aragost/javahg
+            logger.info("No revision or remote information found: ${e.message}")
         }
         properties."xnat.plugin.build.version" = project.version
     }
