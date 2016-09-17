@@ -1,5 +1,5 @@
 def vXnat = '1.7.0-SNAPSHOT'
-def vSpring = '4.2.5.RELEASE'
+def vSpring = '4.2.7.RELEASE'
 def vSpringSecurity = '4.0.4.RELEASE'
 def vSwagger = '2.4.0'
 
@@ -137,7 +137,7 @@ dependencies {
     runtime "org.springframework.security:spring-security-taglibs:${vSpringSecurity}"
     runtime "org.springframework.ldap:spring-ldap-core:2.0.4.RELEASE"
 
-    runtime "commons-configuration:commons-configuration:1.5"
+    runtime "commons-configuration:commons-configuration:1.10"
     runtime("stratum:stratum:1.0") {
         exclude group: "xml-apis"
     }
