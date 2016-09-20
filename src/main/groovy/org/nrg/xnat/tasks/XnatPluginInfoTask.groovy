@@ -1,3 +1,12 @@
+/*
+ * xnat-data-builder: org.nrg.xnat.tasks.XnatPluginInfoTask
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
+ */
+
 package org.nrg.xnat.tasks
 
 import groovy.transform.Memoized
@@ -61,7 +70,7 @@ class XnatPluginInfoTask extends DefaultTask {
         def String xnatMetaInfFolder = Paths.get(project.buildDir.absolutePath, "classes", "main", "META-INF", "xnat").toString()
         def List<String> pluginProperties = []
         new File(xnatMetaInfFolder).eachFileRecurse(FILES) { file ->
-            if(file.name.endsWith('.properties')) {
+            if(file.name.endsWith('-plugin.properties')) {
                 pluginProperties << file.absolutePath
             }
         }
