@@ -67,17 +67,19 @@ class XnatPluginInfoTask extends DefaultTask {
     }
 
     def PropertyReader getPluginProperties() {
-        def String xnatMetaInfFolder = Paths.get(project.buildDir.absolutePath, "classes", "main", "META-INF", "xnat").toString()
+        def File xnatMetaInfFolder = Paths.get(project.buildDir.absolutePath, "classes", "main", "META-INF", "xnat").toFile()
         def List<String> pluginProperties = []
-        new File(xnatMetaInfFolder).eachFileRecurse(FILES) { file ->
-            if(file.name.endsWith('-plugin.properties')) {
-                pluginProperties << file.absolutePath
+        if (xnatMetaInfFolder.exists()) {
+            xnatMetaInfFolder.eachFileRecurse(FILES) { file ->
+                if (file.name.endsWith('-plugin.properties')) {
+                    pluginProperties << file.absolutePath
+                }
             }
         }
         switch (pluginProperties.size()) {
             case 0:
                 logger.warn("No plugin properties found in build output. The generated plugin info will be much more useful if you include an @XnatPlugin-annotated class.")
-                new PropertyReader(Paths.get(xnatMetaInfFolder, "${project.name}-plugin.properties").toString())
+                new PropertyReader(Paths.get(xnatMetaInfFolder.absolutePath, "${project.name}-plugin.properties").toString())
                 break
             case 1:
                 new PropertyReader(pluginProperties.get(0))
