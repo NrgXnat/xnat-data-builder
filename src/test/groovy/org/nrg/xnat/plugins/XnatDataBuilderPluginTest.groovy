@@ -10,18 +10,14 @@
 package org.nrg.xnat.plugins
 
 import org.junit.Test
-import org.gradle.testfixtures.ProjectBuilder
-import org.gradle.api.Project
-import org.nrg.xnat.tasks.XnatDataBuilderTask
+import org.nrg.xdat.tasks.XdatDataBuilderGenerateSourceTask
+import org.nrg.xnat.common.XnatDataBuilderTest
 
-import static org.junit.Assert.*
+import static org.junit.Assert.assertTrue
 
-class XnatDataBuilderPluginTest {
+class XnatDataBuilderPluginTest extends XnatDataBuilderTest {
     @Test
     public void xnatDataBuilderPluginAddsXnatDataBuilderTaskToProject() {
-        Project project = ProjectBuilder.builder().build()
-        project.pluginManager.apply XnatDataBuilderPlugin
-
-        assertTrue(project.tasks.xnatDataBuilder instanceof XnatDataBuilderTask)
+        assertTrue(project.tasks.xnatDataBuilder instanceof XdatDataBuilderGenerateSourceTask)
     }
 }

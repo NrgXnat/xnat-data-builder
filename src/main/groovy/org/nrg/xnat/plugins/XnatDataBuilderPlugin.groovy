@@ -12,20 +12,26 @@ package org.nrg.xnat.plugins
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.Task
+import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.tasks.compile.JavaCompile
-import org.nrg.xnat.tasks.XnatDataBuilderTask
+import org.nrg.xdat.tasks.XdatDataBuilderBeanJarTask
+import org.nrg.xdat.tasks.XdatDataBuilderGenerateSourceTask
 import org.nrg.xnat.tasks.XnatPluginInfoTask
 
 class XnatDataBuilderPlugin implements Plugin<Project> {
     void apply(Project project) {
-        def Task xnatDataBuilder = project.task('xnatDataBuilder', type: XnatDataBuilderTask)
-        def Task xnatPluginInfo = project.task('xnatPluginInfo', type: XnatPluginInfoTask)
-
-        project.tasks.withType(JavaCompile) { def JavaCompile compile ->
-            compile.dependsOn xnatDataBuilder
+        // Set the primary compileJava task to depend on generate source.
+        (project.tasks.find { def Task task -> task.name == "compileJava" } as JavaCompile).with { def JavaCompile compile ->
+            compile.dependsOn project.task('xnatDataBuilder', type: XdatDataBuilderGenerateSourceTask)
             compile.doLast {
-                xnatPluginInfo.execute()
+                (project.task('xnatPluginInfo', type: XnatPluginInfoTask) as XnatPluginInfoTask).execute()
             }
+        }
+
+        // Set the primary jar task to depend on bean jar task. Add "-plugin" to the output jar name.
+        (project.tasks.find { def Task task -> task.name == "jar" } as Jar).with { def Jar jar ->
+            jar.dependsOn project.task('xnatBeanJar', type: XdatDataBuilderBeanJarTask)
+            jar.baseName = "${project.name}-plugin"
         }
     }
 }
