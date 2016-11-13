@@ -28,10 +28,12 @@ class XnatDataBuilderPlugin implements Plugin<Project> {
             }
         }
 
-        // Set the primary jar task to depend on bean jar task. Add "-plugin" to the output jar name.
         (project.tasks.find { def Task task -> task.name == "jar" } as Jar).with { def Jar jar ->
+            // Set the primary jar task to depend on bean jar task.
             jar.dependsOn project.task('xnatBeanJar', type: XdatDataBuilderBeanJarTask)
-            jar.baseName = "${project.name}-plugin"
+
+            // Add "-plugin" to the output jar name if it's not already there.
+            jar.baseName = "${project.name}${project.name.endsWith("-plugin") ? "" : "-plugin"}"
         }
     }
 }
