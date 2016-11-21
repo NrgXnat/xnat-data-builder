@@ -76,11 +76,25 @@ dependencies {
     compile gradleApi()
     compile localGroovy()
 
-    compile "org.nrg.xnat:xnat-data-models:${vXnat}"
+    compile("org.nrg.xnat:xnat-data-models:${vXnat}") {
+        transitive = false
+    }
     compile("org.nrg.xdat.build:xdat-data-builder:${vXnat}") {
         transitive = false
     }
     compile("org.nrg.xdat:core:${vXnat}") {
+        transitive = false
+    }
+    compile("org.nrg:config:${vXnat}") {
+        transitive = false
+    }
+    compile("org.nrg:prefs:${vXnat}") {
+        transitive = false
+    }
+    compile("org.nrg:mail:${vXnat}") {
+        transitive = false
+    }
+    compile("org.nrg:notify:${vXnat}") {
         transitive = false
     }
     compile("org.nrg:framework:${vXnat}") {
@@ -91,10 +105,6 @@ dependencies {
 
     compile "org.reflections:reflections:0.9.10"
     compile "javax.servlet:javax.servlet-api:3.1.0"
-
-    runtime "org.nrg:config:${vXnat}"
-    runtime "org.nrg:mail:${vXnat}"
-    runtime "org.nrg:notify:${vXnat}"
 
     runtime "org.springframework:spring-aop:${vSpring}"
     runtime "org.springframework:spring-beans:${vSpring}"
@@ -121,8 +131,11 @@ dependencies {
     runtime "org.springframework.ldap:spring-ldap-core:2.0.4.RELEASE"
 
     runtime "commons-configuration:commons-configuration:1.10"
+    runtime "commons-collections:commons-collections:3.2.2"
+    runtime "commons-io:commons-io:2.4"
+    runtime "org.apache.commons:commons-lang3:3.4"
     runtime("stratum:stratum:1.0") {
-        exclude group: "xml-apis"
+        exclude group: "*"
     }
 
     testCompile 'junit:junit:4.12'
