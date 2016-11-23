@@ -19,6 +19,10 @@ import org.nrg.xnat.tasks.XnatPluginInfoTask
 
 class XnatDataBuilderPlugin implements Plugin<Project> {
     void apply(Project project) {
+        final pluginInfo = project.task('xnatPluginInfo', type: XnatPluginInfoTask)
+        final dataBuilder = project.task('xnatDataBuilder', type: XdatDataBuilderGenerateSourceTask)
+        final beanJar = project.task('xnatBeanJar', type: XdatDataBuilderBeanJarTask)
+
         // This will eventually kick off the source generation task to pre-populate any code dependencies required.
         project.afterEvaluate {
             project.logger.lifecycle "Completed evaluation of project ${project.name}."
@@ -26,18 +30,17 @@ class XnatDataBuilderPlugin implements Plugin<Project> {
 
         // Set the primary compileJava task to depend on generate source.
         (project.tasks.getByName("compileJava") as JavaCompile).with {
-            dependsOn project.task('xnatDataBuilder', type: XdatDataBuilderGenerateSourceTask)
+            dependsOn dataBuilder
             doLast {
-                project.task('xnatPluginInfo', type: XnatPluginInfoTask)
+                pluginInfo
             }
         }
 
         // Set the primary jar task to trigger bean jar task.
-        (project.tasks.getByName("jar") as Jar).with { def Jar jar ->
+        (project.tasks.getByName("jar") as Jar).with {
+            dependsOn beanJar
             // Add "-plugin" to the output jar name if it's not already there.
-            jar.baseName = "${project.name}${project.name.endsWith("-plugin") ? "" : "-plugin"}"
-
-            project.task('xnatBeanJar', type: XdatDataBuilderBeanJarTask).dependsOn jar
+            baseName = "${project.name}${project.name.endsWith("-plugin") ? "" : "-plugin"}"
         }
     }
 }
