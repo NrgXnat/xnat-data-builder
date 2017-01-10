@@ -1,7 +1,7 @@
 /*
- * xnat-data-builder: /Users/rherrick/Development/XNAT/1.7/plugins/xnat-data-builder/src/test/groovy/org/nrg/xnat/common/XnatDataBuilderTest.groovy
+ * xnat-data-builder: org.nrg.xnat.common.XnatDataBuilderTest
  * XNAT http://www.xnat.org
- * Copyright (c) 2016, Washington University School of Medicine
+ * Copyright (c) 2017, Washington University School of Medicine
  * All Rights Reserved
  *
  * Released under the Simplified BSD.

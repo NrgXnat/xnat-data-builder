@@ -1,16 +1,33 @@
 /*
  * xnat-data-builder: build.gradle
  * XNAT http://www.xnat.org
- * Copyright (c) 2016, Washington University School of Medicine
+ * Copyright (c) 2017, Washington University School of Medicine
  * All Rights Reserved
  *
  * Released under the Simplified BSD.
  */
 
-def vXnat = '1.7.1'
-def vSpring = '4.2.7.RELEASE'
+// First, apply the publishing plugin
+buildscript {
+    repositories {
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
+    }
+    dependencies {
+        classpath "com.gradle.publish:plugin-publish-plugin:0.9.7"
+    }
+}
+
+def vXnat = '1.7.2'
+def vSpring = '4.2.9.RELEASE'
 def vSpringSecurity = '4.0.4.RELEASE'
 def vSwagger = '2.4.0'
+def vJacoco = '0.7.8'
+
+def vPluginName = 'Gradle XNAT plugin'
+def vPluginDescription = 'Gradle plugin supporting code generation and integration of the core XNAT web application and XNAT modules.'
+def vPluginVcs = 'https://bitbucket.org/xnatdev/xnat-data-builder'
 
 group 'org.nrg.xnat.build'
 version vXnat
@@ -21,9 +38,11 @@ apply plugin: 'maven-publish'
 apply plugin: 'jacoco'
 apply plugin: 'idea'
 apply plugin: 'eclipse'
+apply plugin: 'com.gradle.plugin-publish'
 
 repositories {
     mavenLocal()
+    mavenCentral()
     jcenter()
     maven {
         url 'http://nrgxnat.jfrog.io/nrgxnat/libs-release'
@@ -37,7 +56,6 @@ repositories {
         url 'http://nrgxnat.jfrog.io/nrgxnat/ext-release'
         name 'XNAT External Release Repository'
     }
-    mavenCentral()
 }
 
 sourceCompatibility = 1.7
@@ -61,7 +79,7 @@ if (hasProperty("rt.17.jar")) {
 }
 
 jacoco {
-    toolVersion = "0.7.7.201606060606"
+    toolVersion = "${vJacoco}"
 }
 
 jacocoTestReport {
@@ -163,13 +181,13 @@ publishing.publications {
 
         pom.withXml {
             def root = asNode()
-            root.appendNode('name', 'Gradle XNAT plugin')
-            root.appendNode('description', 'Gradle plugin supporting code generation and integration of the core XNAT web application and XNAT modules.')
-            root.appendNode('url', 'https://bitbucket.org/xnatdev/xnat-data-builder')
+            root.appendNode('name', vPluginName)
+            root.appendNode('description', vPluginDescription)
+            root.appendNode('url', vPluginVcs)
             root.appendNode('inceptionYear', '2016')
 
             def scm = root.appendNode('scm')
-            scm.appendNode('url', 'https://bitbucket.org/xnatdev/xnat-data-builder')
+            scm.appendNode('url', vPluginVcs)
             scm.appendNode('connection', 'scm:https://bitbucket.org/xnatdev/xnat-data-builder.git')
             scm.appendNode('developerConnection', 'scm:git://bitbucket.org/xnatdev/xnat-data-builder.git')
 
@@ -207,7 +225,22 @@ publishing.repositories {
     }
 }
 
-def propertyWithDefault(def String property, def Object value) {
+pluginBundle {
+    website = 'http://www.xnat.org/'
+    vcsUrl = 'https://bitbucket.org/xnatdev/xnat-data-builder'
+
+    plugins {
+        xnatDataBuilderPlugin {
+            id = 'org.nrg.xnat.data.builder'
+            displayName = vPluginName
+            description = vPluginDescription
+            tags = ['xnat', 'bioinformatics', 'neuroinformatics', 'xnat-plugin']
+            version = vXnat
+        }
+    }
+}
+
+def propertyWithDefault(String property, Object value) {
     hasProperty(property) ? getProperty(property) : value
 }
 
