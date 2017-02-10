@@ -10,6 +10,9 @@
 // First, apply the publishing plugin
 buildscript {
     repositories {
+        mavenLocal()
+        mavenCentral()
+        jcenter()
         maven {
             url "https://plugins.gradle.org/m2/"
         }
