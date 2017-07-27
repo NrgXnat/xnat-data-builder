@@ -22,8 +22,7 @@ buildscript {
     }
 }
 
-def vXnatDev = '1.7.3-SNAPSHOT'
-def vXnat = '1.7.2'
+def vXnat = '1.7.3'
 def vSpring = '4.2.9.RELEASE'
 def vSpringSecurity = '4.0.4.RELEASE'
 def vSwagger = '2.4.0'
@@ -34,7 +33,7 @@ def vPluginDescription = 'Gradle plugin supporting code generation and integrati
 def vPluginVcs = 'https://bitbucket.org/xnatdev/xnat-data-builder'
 
 group 'org.nrg.xnat.build'
-version vXnatDev
+version vXnat
 
 apply plugin: 'groovy'
 apply plugin: 'maven'
@@ -98,28 +97,28 @@ dependencies {
     compile gradleApi()
     compile localGroovy()
 
-    compile("org.nrg.xnat:xnat-data-models:${vXnatDev}") {
+    compile("org.nrg.xnat:xnat-data-models:${vXnat}") {
         transitive = false
     }
-    compile("org.nrg.xdat.build:xdat-data-builder:${vXnatDev}") {
+    compile("org.nrg.xdat.build:xdat-data-builder:${vXnat}") {
         transitive = false
     }
-    compile("org.nrg.xdat:core:${vXnatDev}") {
+    compile("org.nrg.xdat:core:${vXnat}") {
         transitive = false
     }
     compile("org.nrg:config:${vXnat}") {
         transitive = false
     }
-    compile("org.nrg:prefs:${vXnatDev}") {
+    compile("org.nrg:prefs:${vXnat}") {
         transitive = false
     }
-    compile("org.nrg:mail:${vXnatDev}") {
+    compile("org.nrg:mail:${vXnat}") {
         transitive = false
     }
-    compile("org.nrg:notify:${vXnatDev}") {
+    compile("org.nrg:notify:${vXnat}") {
         transitive = false
     }
-    compile("org.nrg:framework:${vXnatDev}") {
+    compile("org.nrg:framework:${vXnat}") {
         transitive = false
     }
 
@@ -239,7 +238,7 @@ pluginBundle {
             displayName = vPluginName
             description = vPluginDescription
             tags = ['xnat', 'bioinformatics', 'neuroinformatics', 'xnat-plugin']
-            version = vXnatDev
+            version = vXnat
         }
     }
 }
