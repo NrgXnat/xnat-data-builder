@@ -7,41 +7,24 @@
  * Released under the Simplified BSD.
  */
 
-// First, apply the publishing plugin
-buildscript {
-    repositories {
-        mavenLocal()
-        mavenCentral()
-        jcenter()
-        maven {
-            url "https://plugins.gradle.org/m2/"
-        }
-    }
-    dependencies {
-        classpath "com.gradle.publish:plugin-publish-plugin:0.9.7"
-    }
+plugins {
+    id "groovy"
+    id "maven"
+    id "maven-publish"
+    id "jacoco"
+    id "idea"
+    id "eclipse"
+    id "io.spring.dependency-management" version "1.0.3.RELEASE"
 }
 
-def vXnat = '1.7.3'
-def vSpring = '4.2.9.RELEASE'
-def vSpringSecurity = '4.0.4.RELEASE'
-def vSwagger = '2.4.0'
-def vJacoco = '0.7.8'
+def vXnatDev = '1.7.4-SNAPSHOT'
 
 def vPluginName = 'Gradle XNAT plugin'
 def vPluginDescription = 'Gradle plugin supporting code generation and integration of the core XNAT web application and XNAT modules.'
 def vPluginVcs = 'https://bitbucket.org/xnatdev/xnat-data-builder'
 
 group 'org.nrg.xnat.build'
-version vXnat
-
-apply plugin: 'groovy'
-apply plugin: 'maven'
-apply plugin: 'maven-publish'
-apply plugin: 'jacoco'
-apply plugin: 'idea'
-apply plugin: 'eclipse'
-apply plugin: 'com.gradle.plugin-publish'
+version vXnatDev
 
 repositories {
     mavenLocal()
@@ -64,16 +47,89 @@ repositories {
 sourceCompatibility = 1.7
 targetCompatibility = 1.7
 
+dependencyManagement.imports {
+    mavenBom "org.nrg:parent:${vXnatDev}"
+}
+
+dependencies {
+    implementation gradleApi()
+    implementation localGroovy()
+
+    implementation("org.nrg.xnat:xnat-data-models") {
+        transitive = false
+    }
+    implementation("org.nrg.xdat.build:xdat-data-builder") {
+        transitive = false
+    }
+    implementation("org.nrg.xdat:core") {
+        transitive = false
+    }
+    implementation("org.nrg:config") {
+        transitive = false
+    }
+    implementation("org.nrg:prefs") {
+        transitive = false
+    }
+    implementation("org.nrg:mail") {
+        transitive = false
+    }
+    implementation("org.nrg:notify") {
+        transitive = false
+    }
+    implementation("org.nrg:framework") {
+        transitive = false
+    }
+
+    implementation "org.eclipse.jgit:org.eclipse.jgit"
+
+    implementation "org.reflections:reflections"
+    implementation "javax.servlet:javax.servlet-api"
+
+    runtime "org.springframework:spring-aop"
+    runtime "org.springframework:spring-beans"
+    runtime "org.springframework:spring-context-support"
+    runtime "org.springframework:spring-context"
+    runtime "org.springframework:spring-core"
+    runtime "org.springframework:spring-jdbc"
+    runtime "org.springframework:spring-jms"
+    runtime "org.springframework:spring-messaging"
+    runtime "org.springframework:spring-orm"
+    runtime "org.springframework:spring-oxm"
+    runtime "org.springframework:spring-tx"
+    runtime "org.springframework:spring-web"
+    runtime "org.springframework:spring-webmvc"
+
+    runtime "io.springfox:springfox-swagger2"
+    runtime "io.springfox:springfox-swagger-ui"
+
+    runtime "org.springframework.security:spring-security-acl"
+    runtime "org.springframework.security:spring-security-aspects"
+    runtime "org.springframework.security:spring-security-config"
+    runtime "org.springframework.security:spring-security-ldap"
+    runtime "org.springframework.security:spring-security-taglibs"
+    runtime "org.springframework.ldap:spring-ldap-core"
+
+    runtime "commons-configuration:commons-configuration"
+    runtime "commons-collections:commons-collections"
+    runtime "commons-io:commons-io"
+    runtime "org.apache.commons:commons-lang3"
+    runtime("stratum:stratum") {
+        exclude group: "*"
+    }
+
+    testCompile "junit:junit"
+}
+
 if (hasProperty("rt.17.jar")) {
     // Solution for bootstrap classpath warning and possible issues with compatibility with 1.7 libraries
     // was taken from this post on discuss.gradle.org: http://bit.ly/24xD9j0
-    def rt17jar = getProperty("rt.17.jar")
+    def rt17jar = property("rt.17.jar")
     logger.info "Using ${rt17jar} as the bootstrap class path jar."
     gradle.projectsEvaluated {
-        tasks.withType(JavaCompile) {
-            options.fork = true
-            options.compilerArgs << "-XDignore.symbol.file"
-            options.bootClasspath = rt17jar
+        tasks.withType(JavaCompile) { task ->
+            task.options.fork = true
+            task.options.compilerArgs << "-XDignore.symbol.file"
+            task.options.bootClasspath = rt17jar
         }
     }
 } else {
@@ -82,84 +138,15 @@ if (hasProperty("rt.17.jar")) {
 }
 
 jacoco {
-    toolVersion = "${vJacoco}"
+    toolVersion = dependencyManagement.importedProperties["jacoco.version"]
 }
 
 jacocoTestReport {
     reports {
-        xml.enabled false
-        csv.enabled false
-        html.destination "${buildDir}/jacocoHtml"
+        xml.enabled = false
+        csv.enabled = false
+        html.destination file("${buildDir}/jacocoHtml")
     }
-}
-
-dependencies {
-    compile gradleApi()
-    compile localGroovy()
-
-    compile("org.nrg.xnat:xnat-data-models:${vXnat}") {
-        transitive = false
-    }
-    compile("org.nrg.xdat.build:xdat-data-builder:${vXnat}") {
-        transitive = false
-    }
-    compile("org.nrg.xdat:core:${vXnat}") {
-        transitive = false
-    }
-    compile("org.nrg:config:${vXnat}") {
-        transitive = false
-    }
-    compile("org.nrg:prefs:${vXnat}") {
-        transitive = false
-    }
-    compile("org.nrg:mail:${vXnat}") {
-        transitive = false
-    }
-    compile("org.nrg:notify:${vXnat}") {
-        transitive = false
-    }
-    compile("org.nrg:framework:${vXnat}") {
-        transitive = false
-    }
-
-    compile "org.eclipse.jgit:org.eclipse.jgit:4.4.1.201607150455-r"
-
-    compile "org.reflections:reflections:0.9.10"
-    compile "javax.servlet:javax.servlet-api:3.1.0"
-
-    runtime "org.springframework:spring-aop:${vSpring}"
-    runtime "org.springframework:spring-beans:${vSpring}"
-    runtime "org.springframework:spring-context-support:${vSpring}"
-    runtime "org.springframework:spring-context:${vSpring}"
-    runtime "org.springframework:spring-core:${vSpring}"
-    runtime "org.springframework:spring-jdbc:${vSpring}"
-    runtime "org.springframework:spring-jms:${vSpring}"
-    runtime "org.springframework:spring-messaging:${vSpring}"
-    runtime "org.springframework:spring-orm:${vSpring}"
-    runtime "org.springframework:spring-oxm:${vSpring}"
-    runtime "org.springframework:spring-tx:${vSpring}"
-    runtime "org.springframework:spring-web:${vSpring}"
-    runtime "org.springframework:spring-webmvc:${vSpring}"
-
-    runtime "io.springfox:springfox-swagger2:${vSwagger}"
-    runtime "io.springfox:springfox-swagger-ui:${vSwagger}"
-
-    runtime "org.springframework.security:spring-security-acl:${vSpringSecurity}"
-    runtime "org.springframework.security:spring-security-aspects:${vSpringSecurity}"
-    runtime "org.springframework.security:spring-security-config:${vSpringSecurity}"
-    runtime "org.springframework.security:spring-security-ldap:${vSpringSecurity}"
-    runtime "org.springframework.security:spring-security-taglibs:${vSpringSecurity}"
-    runtime "org.springframework.ldap:spring-ldap-core:2.0.4.RELEASE"
-
-    runtime "commons-configuration:commons-configuration:1.10"
-    runtime "commons-collections:commons-collections:3.2.2"
-    runtime "commons-io:commons-io:2.4"
-    runtime "org.apache.commons:commons-lang3:3.4"
-    runtime("stratum:stratum:1.0") {
-        exclude group: "*"
-    }
-
-    testCompile 'junit:junit:4.12'
 }
 
 task sourceJar(type: Jar, dependsOn: classes) {
@@ -228,22 +215,7 @@ publishing.repositories {
     }
 }
 
-pluginBundle {
-    website = 'http://www.xnat.org/'
-    vcsUrl = 'https://bitbucket.org/xnatdev/xnat-data-builder'
-
-    plugins {
-        xnatDataBuilderPlugin {
-            id = 'org.nrg.xnat.data.builder'
-            displayName = vPluginName
-            description = vPluginDescription
-            tags = ['xnat', 'bioinformatics', 'neuroinformatics', 'xnat-plugin']
-            version = vXnat
-        }
-    }
-}
-
-def propertyWithDefault(String property, Object value) {
-    hasProperty(property) ? getProperty(property) : value
+def propertyWithDefault(String name, Object value) {
+    hasProperty(name) ? property(name) : value
 }
 
