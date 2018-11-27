@@ -7,31 +7,23 @@
  * Released under the Simplified BSD.
  */
 
-buildscript {
-    ext {
-        vXnat = '1.7.5-SNAPSHOT'
-    }
-}
-
 plugins {
     id "groovy"
+    id "java-gradle-plugin"
     id "maven"
     id "maven-publish"
     id "jacoco"
     id "idea"
     id "eclipse"
-    id "io.spring.dependency-management" version "1.0.3.RELEASE"
+    id "io.spring.dependency-management" version "1.0.6.RELEASE"
+    id "com.gradle.plugin-publish" version "0.10.0"
 }
 
-group 'org.nrg.xnat.build'
-version vXnat
+group "org.nrg.xnat.build"
+version "1.7.5-SNAPSHOT"
 
 repositories {
     mavenLocal()
-    maven {
-        url "http://maven.imagej.net/content/groups/public"
-        name "ImageJ Maven Repository"
-    }
     jcenter()
     mavenCentral()
     maven {
@@ -48,72 +40,96 @@ sourceCompatibility = 1.7
 targetCompatibility = 1.7
 
 dependencyManagement.imports {
-    mavenBom "org.nrg:parent:${vXnat}"
+    mavenBom "org.nrg:parent:${project.version}"
 }
 
+def vXnatDataModels = dependencyManagement.importedProperties["xnat-data-models.version"]
+def vXdatDataBuilder = dependencyManagement.importedProperties["xdat-data-builder.version"]
+def vXdat = dependencyManagement.importedProperties["xdat.version"]
+def vConfig = dependencyManagement.importedProperties["nrg.config.version"]
+def vPrefs = dependencyManagement.importedProperties["nrg.prefs.version"]
+def vMail = dependencyManagement.importedProperties["nrg.mail.version"]
+def vNotify = dependencyManagement.importedProperties["nrg.notify.version"]
+def vFramework = dependencyManagement.importedProperties["nrg.framework.version"]
+def vSpring = dependencyManagement.importedProperties["spring-framework.version"]
+def vSpringSecurity = dependencyManagement.importedProperties["spring-security.version"]
+def vSpringLdap = dependencyManagement.importedProperties["spring-ldap.version"]
+def vSwagger = dependencyManagement.importedProperties["swagger.version"]
+def vCommonsConfiguration = dependencyManagement.importedProperties["commons-configuration.version"]
+def vCommonsCollections = dependencyManagement.importedProperties["commons-collections.version"]
+def vCommonsIo = dependencyManagement.importedProperties["commons-io.version"]
+def vCommonsLang3 = dependencyManagement.importedProperties["commons-lang3.version"]
+def vReflections = dependencyManagement.importedProperties["reflections.version"]
+def vServlet = dependencyManagement.importedProperties["servlet-api.version"]
+def vStratum = dependencyManagement.importedProperties["stratum.version"]
+def vJgit= dependencyManagement.importedProperties["eclipse-jgit.version"]
+
 dependencies {
+    annotationProcessor("org.nrg:framework:${project.version}") {
+        exclude group: "*"
+    }
+
     implementation gradleApi()
     implementation localGroovy()
 
-    implementation("org.nrg.xnat:xnat-data-models") {
-        transitive = false
+    implementation("org.nrg.xnat:xnat-data-models:${vXnatDataModels}") {
+        exclude group: "*"
     }
-    implementation("org.nrg.xdat.build:xdat-data-builder") {
-        transitive = false
+    implementation("org.nrg.xdat.build:xdat-data-builder:${vXdatDataBuilder}") {
+        exclude group: "*"
     }
-    implementation("org.nrg.xdat:core") {
-        transitive = false
+    implementation("org.nrg.xdat:core:${vXdat}") {
+        exclude group: "*"
     }
-    implementation("org.nrg:config") {
-        transitive = false
+    implementation("org.nrg:config:${vConfig}") {
+        exclude group: "*"
     }
-    implementation("org.nrg:prefs") {
-        transitive = false
+    implementation("org.nrg:prefs:${vPrefs}") {
+        exclude group: "*"
     }
-    implementation("org.nrg:mail") {
-        transitive = false
+    implementation("org.nrg:mail:${vMail}") {
+        exclude group: "*"
     }
-    implementation("org.nrg:notify") {
-        transitive = false
+    implementation("org.nrg:notify:${vNotify}") {
+        exclude group: "*"
     }
-    implementation("org.nrg:framework") {
-        transitive = false
+    implementation("org.nrg:framework:${vFramework}") {
+        exclude group: "*"
     }
 
-    implementation "org.eclipse.jgit:org.eclipse.jgit"
+    implementation "org.eclipse.jgit:org.eclipse.jgit:${vJgit}"
+    implementation "org.reflections:reflections:${vReflections}"
 
-    implementation "org.reflections:reflections"
-    implementation "javax.servlet:javax.servlet-api"
+    runtime "javax.servlet:javax.servlet-api:${vServlet}"
+    runtime "org.springframework:spring-aop:${vSpring}"
+    runtime "org.springframework:spring-beans:${vSpring}"
+    runtime "org.springframework:spring-context-support:${vSpring}"
+    runtime "org.springframework:spring-context:${vSpring}"
+    runtime "org.springframework:spring-core:${vSpring}"
+    runtime "org.springframework:spring-jdbc:${vSpring}"
+    runtime "org.springframework:spring-jms:${vSpring}"
+    runtime "org.springframework:spring-messaging:${vSpring}"
+    runtime "org.springframework:spring-orm:${vSpring}"
+    runtime "org.springframework:spring-oxm:${vSpring}"
+    runtime "org.springframework:spring-tx:${vSpring}"
+    runtime "org.springframework:spring-web:${vSpring}"
+    runtime "org.springframework:spring-webmvc:${vSpring}"
 
-    runtime "org.springframework:spring-aop"
-    runtime "org.springframework:spring-beans"
-    runtime "org.springframework:spring-context-support"
-    runtime "org.springframework:spring-context"
-    runtime "org.springframework:spring-core"
-    runtime "org.springframework:spring-jdbc"
-    runtime "org.springframework:spring-jms"
-    runtime "org.springframework:spring-messaging"
-    runtime "org.springframework:spring-orm"
-    runtime "org.springframework:spring-oxm"
-    runtime "org.springframework:spring-tx"
-    runtime "org.springframework:spring-web"
-    runtime "org.springframework:spring-webmvc"
+    runtime "io.springfox:springfox-swagger2:${vSwagger}"
+    runtime "io.springfox:springfox-swagger-ui:${vSwagger}"
 
-    runtime "io.springfox:springfox-swagger2"
-    runtime "io.springfox:springfox-swagger-ui"
+    runtime "org.springframework.security:spring-security-acl:${vSpringSecurity}"
+    runtime "org.springframework.security:spring-security-aspects:${vSpringSecurity}"
+    runtime "org.springframework.security:spring-security-config:${vSpringSecurity}"
+    runtime "org.springframework.security:spring-security-ldap:${vSpringSecurity}"
+    runtime "org.springframework.security:spring-security-taglibs:${vSpringSecurity}"
+    runtime "org.springframework.ldap:spring-ldap-core:${vSpringLdap}"
 
-    runtime "org.springframework.security:spring-security-acl"
-    runtime "org.springframework.security:spring-security-aspects"
-    runtime "org.springframework.security:spring-security-config"
-    runtime "org.springframework.security:spring-security-ldap"
-    runtime "org.springframework.security:spring-security-taglibs"
-    runtime "org.springframework.ldap:spring-ldap-core"
-
-    runtime "commons-configuration:commons-configuration"
-    runtime "commons-collections:commons-collections"
-    runtime "commons-io:commons-io"
-    runtime "org.apache.commons:commons-lang3"
-    runtime("stratum:stratum") {
+    runtime "commons-configuration:commons-configuration:${vCommonsConfiguration}"
+    runtime "commons-collections:commons-collections:${vCommonsCollections}"
+    runtime "commons-io:commons-io:${vCommonsIo}"
+    runtime "org.apache.commons:commons-lang3:${vCommonsLang3}"
+    runtime("stratum:stratum:${vStratum}") {
         exclude group: "*"
     }
 
@@ -129,7 +145,7 @@ if (hasProperty("rt.17.jar")) {
         tasks.withType(JavaCompile) { task ->
             task.options.fork = true
             task.options.compilerArgs << "-XDignore.symbol.file"
-            task.options.bootClasspath = rt17jar
+            task.options.bootstrapClasspath = files(rt17jar)
         }
     }
 } else {
@@ -137,8 +153,36 @@ if (hasProperty("rt.17.jar")) {
     logger.warn "  ./gradlew -Prt.17.jar=rt-1.7.0_45.jar war\n"
 }
 
+gradlePlugin {
+    plugins {
+        xnatDataBuilderPlugin {
+            id = "org.nrg.xnat.build.xnat-data-builder"
+            implementationClass = "org.nrg.xnat.plugins.XnatDataBuilderPlugin"
+        }
+    }
+}
+
+pluginBundle {
+    website = "https://bitbucket.org/xnatdev/xnat-data-builder"
+    vcsUrl = "https://bitbucket.org/xnatdev/xnat-data-builder.git"
+    description = "Gradle plugin supporting code generation and integration of the core XNAT web application and XNAT modules."
+
+    plugins {
+        xnatDataBuilderPlugin {
+            id = "org.nrg.xnat.build.xnat-data-builder"
+            displayName = "XNAT Gradle plugin"
+            tags = ["gradle", "xnat"]
+        }
+    }
+
+    mavenCoordinates {
+        groupId = "org.nrg.xnat.build"
+        artifactId = "xnat-data-builder"
+    }
+}
+
 jacoco {
-    toolVersion = dependencyManagement.importedProperties["jacoco.version"]
+    toolVersion dependencyManagement.importedProperties["jacoco.version"] as String
 }
 
 jacocoTestReport {
@@ -157,60 +201,63 @@ task javadocJar(type: Jar, dependsOn: javadoc) {
     from javadoc.destinationDir
 }
 
-publishing.publications {
-    mavenJava(MavenPublication) {
-        from components.java
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
 
-        artifact sourceJar {
-            classifier "sources"
-        }
+            artifact sourceJar {
+                classifier "sources"
+            }
 
-        artifact javadocJar {
-            classifier "javadoc"
-        }
+            artifact javadocJar {
+                classifier "javadoc"
+            }
 
-        pom.withXml {
-            def root = asNode()
-            root.appendNode('name', 'Gradle XNAT plugin')
-            root.appendNode('description', 'Gradle plugin supporting code generation and integration of the core XNAT web application and XNAT modules.')
-            root.appendNode('url', 'https://bitbucket.org/xnatdev/xnat-data-builder')
-            root.appendNode('inceptionYear', '2016')
+            pom.withXml {
+                def root = asNode()
+                root.appendNode('name', 'Gradle XNAT plugin')
+                root.appendNode('description', 'Gradle plugin supporting code generation and integration of the core XNAT web application and XNAT modules.')
+                root.appendNode('url', 'https://bitbucket.org/xnatdev/xnat-data-builder')
+                root.appendNode('inceptionYear', '2016')
 
-            def scm = root.appendNode('scm')
-            scm.appendNode('url', 'https://bitbucket.org/xnatdev/xnat-data-builder')
-            scm.appendNode('connection', 'scm:https://bitbucket.org/xnatdev/xnat-data-builder.git')
-            scm.appendNode('developerConnection', 'scm:git://bitbucket.org/xnatdev/xnat-data-builder.git')
+                def scm = root.appendNode('scm')
+                scm.appendNode('url', 'https://bitbucket.org/xnatdev/xnat-data-builder')
+                scm.appendNode('connection', 'scm:https://bitbucket.org/xnatdev/xnat-data-builder.git')
+                scm.appendNode('developerConnection', 'scm:git://bitbucket.org/xnatdev/xnat-data-builder.git')
 
-            def license = root.appendNode('licenses').appendNode('license')
-            license.appendNode('name', 'Simplified BSD 2-Clause License')
-            license.appendNode('url', 'http://xnat.org/about/license.php')
-            license.appendNode('distribution', 'repo')
+                def license = root.appendNode('licenses').appendNode('license')
+                license.appendNode('name', 'Simplified BSD 2-Clause License')
+                license.appendNode('url', 'http://xnat.org/about/license.php')
+                license.appendNode('distribution', 'repo')
 
-            def developers = root.appendNode('developers')
-            def rherrick = developers.appendNode('developer')
-            rherrick.appendNode('id', 'rherrick')
-            rherrick.appendNode('name', 'Rick Herrick')
-            rherrick.appendNode('email', 'jrherrick@wustl.edu')
+                def developers = root.appendNode('developers')
+                def rherrick = developers.appendNode('developer')
+                rherrick.appendNode('id', 'rherrick')
+                rherrick.appendNode('name', 'Rick Herrick')
+                rherrick.appendNode('email', 'jrherrick@wustl.edu')
 
-            def tolsen = developers.appendNode('developer')
-            tolsen.appendNode('id', 'timolsen23')
-            tolsen.appendNode('name', 'Tim Olsen')
-            tolsen.appendNode('email', 'tim@deck5consulting.com')
+                def tolsen = developers.appendNode('developer')
+                tolsen.appendNode('id', 'timolsen23')
+                tolsen.appendNode('name', 'Tim Olsen')
+                tolsen.appendNode('email', 'tim@deck5consulting.com')
+            }
         }
     }
-}
-publishing.repositories {
-    maven {
-        credentials {
-            // These properties must be set in the ~/.gradle/gradle.properties file or passed on the Gradle command
-            // line in the form -DrepoUsername=foo -DrepoPassword=bar.
-            username propertyWithDefault('repoUsername', 'username')
-            password propertyWithDefault('repoPassword', 'password')
-        }
-        if (project.version.endsWith('-SNAPSHOT')) {
-            url "http://nrgxnat.jfrog.io/nrgxnat/libs-snapshot-local"
-        } else {
-            url "http://nrgxnat.jfrog.io/nrgxnat/libs-release-local"
+
+    repositories {
+        maven {
+            credentials {
+                // These properties must be set in the ~/.gradle/gradle.properties file or passed on the Gradle command
+                // line in the form -DrepoUsername=foo -DrepoPassword=bar.
+                username propertyWithDefault('repoUsername', 'username')
+                password propertyWithDefault('repoPassword', 'password')
+            }
+            if (project.version.endsWith('-SNAPSHOT')) {
+                url "http://nrgxnat.jfrog.io/nrgxnat/libs-snapshot-local"
+            } else {
+                url "http://nrgxnat.jfrog.io/nrgxnat/libs-release-local"
+            }
         }
     }
 }
@@ -218,4 +265,3 @@ publishing.repositories {
 def propertyWithDefault(String name, Object value) {
     hasProperty(name) ? property(name) : value
 }
-
