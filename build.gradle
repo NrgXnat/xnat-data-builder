@@ -99,6 +99,7 @@ dependencies {
 
     implementation "org.eclipse.jgit:org.eclipse.jgit:${vJgit}"
     implementation "org.reflections:reflections:${vReflections}"
+    implementation "org.apache.commons:commons-lang3:${vCommonsLang3}"
 
     runtime "javax.servlet:javax.servlet-api:${vServlet}"
     runtime "org.springframework:spring-aop:${vSpring}"
@@ -128,7 +129,6 @@ dependencies {
     runtime "commons-configuration:commons-configuration:${vCommonsConfiguration}"
     runtime "commons-collections:commons-collections:${vCommonsCollections}"
     runtime "commons-io:commons-io:${vCommonsIo}"
-    runtime "org.apache.commons:commons-lang3:${vCommonsLang3}"
     runtime("stratum:stratum:${vStratum}") {
         exclude group: "*"
     }

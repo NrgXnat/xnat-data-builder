@@ -11,21 +11,28 @@ package org.nrg.xnat.plugins
 
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.plugins.JavaPlugin
 import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.tasks.compile.JavaCompile
+import org.gradle.util.GradleVersion
 import org.nrg.xdat.tasks.XdatDataBuilderBeanJarTask
 import org.nrg.xdat.tasks.XdatDataBuilderGenerateSourceTask
 import org.nrg.xnat.tasks.XnatPluginInfoTask
 
 class XnatDataBuilderPlugin implements Plugin<Project> {
     void apply(Project project) {
+        project.extensions.create(XnatDataBuilderExtension.NAME, XnatDataBuilderExtension)
+
         final pluginInfo = project.task('xnatPluginInfo', type: XnatPluginInfoTask)
         final dataBuilder = project.task('xnatDataBuilder', type: XdatDataBuilderGenerateSourceTask)
         final beanJar = project.task('xnatBeanJar', type: XdatDataBuilderBeanJarTask)
 
         // This will eventually kick off the source generation task to pre-populate any code dependencies required.
-        project.afterEvaluate {
-            project.logger.lifecycle "Completed evaluation of project ${project.name}."
+        project.plugins.withType(JavaPlugin) {
+            project.afterEvaluate {
+                project.logger.lifecycle "Completed evaluation of project ${project.name}."
+                addFrameworkDependency(project)
+            }
         }
 
         // Set the primary compileJava task to depend on generate source.
@@ -36,11 +43,22 @@ class XnatDataBuilderPlugin implements Plugin<Project> {
             }
         }
 
+
         // Set the primary jar task to trigger bean jar task.
         (project.tasks.getByName("jar") as Jar).with {
             dependsOn beanJar
             // Add "-plugin" to the output jar name if it's not already there.
             baseName = "${project.name}${project.name.endsWith("-plugin") ? "" : "-plugin"}"
+        }
+    }
+
+    @SuppressWarnings("UnstableApiUsage")
+    private void addFrameworkDependency(Project project) {
+        boolean atLeastGradle4_6 = GradleVersion.version(project.gradle.gradleVersion) >= GradleVersion.version('4.6')
+        if (atLeastGradle4_6) {
+            [JavaPlugin.ANNOTATION_PROCESSOR_CONFIGURATION_NAME, JavaPlugin.TEST_ANNOTATION_PROCESSOR_CONFIGURATION_NAME].each { configurationName ->
+                project.dependencies.add(configurationName, "org.nrg:framework:${project.xnatDataBuilder.version}", { transitive = false })
+            }
         }
     }
 }
