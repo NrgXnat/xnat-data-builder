@@ -57,7 +57,7 @@ class XnatDataBuilderPlugin implements Plugin<Project> {
         boolean atLeastGradle4_6 = GradleVersion.version(project.gradle.gradleVersion) >= GradleVersion.version('4.6')
         if (atLeastGradle4_6) {
             [JavaPlugin.ANNOTATION_PROCESSOR_CONFIGURATION_NAME, JavaPlugin.TEST_ANNOTATION_PROCESSOR_CONFIGURATION_NAME].each { configurationName ->
-                project.dependencies.add(configurationName, "org.nrg:framework:${project.xnatDataBuilder.version}", { transitive = false })
+                project.dependencies.add(configurationName, "org.nrg:framework:${project.xnatDataBuilder.version}")
             }
         }
     }
