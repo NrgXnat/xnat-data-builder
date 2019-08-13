@@ -64,6 +64,48 @@ def vServlet = dependencyManagement.importedProperties["servlet-api.version"]
 def vStratum = dependencyManagement.importedProperties["stratum.version"]
 def vJgit= dependencyManagement.importedProperties["eclipse-jgit.version"]
 
+configurations {
+    all*.exclude group: 'avalon-framework'
+    all*.exclude group: 'avalon-logkit'
+    all*.exclude group: 'com.metaparadigm'
+    all*.exclude group: 'com.sun.mail'
+    all*.exclude group: 'excalibur-component'
+    all*.exclude group: 'excalibur-instrument'
+    all*.exclude group: 'excalibur-logger'
+    all*.exclude group: 'excalibur-pool'
+    all*.exclude group: 'fop'
+    all*.exclude group: 'geronimo-spec'
+    all*.exclude group: 'hsqldb'
+    all*.exclude group: 'imagej'
+    all*.exclude group: 'jamon'
+    all*.exclude group: 'jakarta-regexp'
+    all*.exclude group: 'org.apache.geronimo.specs'
+    all*.exclude group: 'velocity'
+    all*.exclude group: 'xmlrpc'
+    all*.exclude group: 'ant', module: 'ant'
+    all*.exclude group: 'commons-email', module: 'commons-email'
+    all*.exclude group: 'edu.ucar', module: 'netcdf'
+    all*.exclude group: 'javax.jms', module: 'jms'
+    all*.exclude group: 'javax.mail', module: 'mail'
+    all*.exclude group: 'javax.servlet', module: 'servlet-api'
+    all*.exclude group: 'javax.sql', module: 'jdbc-stdext'
+    all*.exclude group: 'javax.transaction', module: 'jta'
+    all*.exclude group: 'jdbc', module: 'jdbc'
+    all*.exclude group: 'jms', module: 'jms'
+    all*.exclude group: 'jython', module: 'jython'
+    all*.exclude group: 'org.codehaus.groovy', module: 'groovy-all'
+    all*.exclude group: 'org.nrg', module: 'nrg'
+    all*.exclude group: 'net.sf.saxon', module: 'saxon'
+    all*.exclude group: 'stax', module: 'stax-api'
+    all*.exclude group: 'xerces'
+    all*.exclude group: 'xml-apis', module: 'xml-apis'
+    all*.exclude module: 'commons-beanutils-core'
+    all*.exclude module: 'log4j-slf4j-impl'
+    all*.exclude module: 'pipelineCNDAXNAT'
+    all*.exclude module: 'slf4j-simple'
+    all*.exclude group: 'fulcrum'
+}
+
 dependencies {
     annotationProcessor("org.nrg:framework:${project.version}") {
         exclude group: "*"
@@ -125,6 +167,13 @@ dependencies {
     runtime "org.springframework.security:spring-security-ldap:${vSpringSecurity}"
     runtime "org.springframework.security:spring-security-taglibs:${vSpringSecurity}"
     runtime "org.springframework.ldap:spring-ldap-core:${vSpringLdap}"
+
+    runtime "com.fasterxml.jackson.core:jackson-annotations"
+    runtime "com.fasterxml.jackson.core:jackson-core"
+    runtime "com.fasterxml.jackson.core:jackson-databind"
+    runtime "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml"
+    runtime "com.fasterxml.jackson.datatype:jackson-datatype-guava"
+    runtime "com.fasterxml.jackson.datatype:jackson-datatype-hibernate4"
 
     runtime "commons-configuration:commons-configuration:${vCommonsConfiguration}"
     runtime "commons-collections:commons-collections:${vCommonsCollections}"
