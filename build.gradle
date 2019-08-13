@@ -15,12 +15,12 @@ plugins {
     id "jacoco"
     id "idea"
     id "eclipse"
-    id "io.spring.dependency-management" version "1.0.6.RELEASE"
-    id "com.gradle.plugin-publish" version "0.10.0"
+    id "io.spring.dependency-management" version "1.0.8.RELEASE"
+    id "com.gradle.plugin-publish" version "0.10.1"
 }
 
 group "org.nrg.xnat.build"
-version "1.7.6-SNAPSHOT"
+version "1.7.5.4-SNAPSHOT"
 
 repositories {
     mavenLocal()
