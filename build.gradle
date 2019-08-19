@@ -223,11 +223,6 @@ pluginBundle {
             tags = ["gradle", "xnat"]
         }
     }
-
-    mavenCoordinates {
-        groupId = "org.nrg.xnat.build"
-        artifactId = "xnat-data-builder"
-    }
 }
 
 jacoco {
