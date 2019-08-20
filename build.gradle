@@ -20,7 +20,7 @@ plugins {
 }
 
 group "org.nrg.xnat.build"
-version "1.7.5.5"
+version "1.7.5.6-SNAPSHOT"
 
 repositories {
     mavenLocal()
@@ -222,11 +222,6 @@ pluginBundle {
             displayName = "XNAT Gradle plugin"
             tags = ["gradle", "xnat"]
         }
-    }
-
-    mavenCoordinates {
-        groupId = "org.nrg.xnat.build"
-        artifactId = "xnat-data-builder"
     }
 }
 
