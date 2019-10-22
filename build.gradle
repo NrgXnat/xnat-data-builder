@@ -20,7 +20,7 @@ plugins {
 }
 
 group "org.nrg.xnat.build"
-version "1.7.6-SNAPSHOT"
+version "1.7.6-rsnademo-SNAPSHOT"
 
 repositories {
     mavenLocal()
@@ -38,31 +38,6 @@ repositories {
 
 sourceCompatibility = 1.7
 targetCompatibility = 1.7
-
-dependencyManagement.imports {
-    mavenBom "org.nrg:parent:${project.version}"
-}
-
-def vXnatDataModels = dependencyManagement.importedProperties["xnat-data-models.version"]
-def vXdatDataBuilder = dependencyManagement.importedProperties["xdat-data-builder.version"]
-def vXdat = dependencyManagement.importedProperties["xdat.version"]
-def vConfig = dependencyManagement.importedProperties["nrg.config.version"]
-def vPrefs = dependencyManagement.importedProperties["nrg.prefs.version"]
-def vMail = dependencyManagement.importedProperties["nrg.mail.version"]
-def vNotify = dependencyManagement.importedProperties["nrg.notify.version"]
-def vFramework = dependencyManagement.importedProperties["nrg.framework.version"]
-def vSpring = dependencyManagement.importedProperties["spring-framework.version"]
-def vSpringSecurity = dependencyManagement.importedProperties["spring-security.version"]
-def vSpringLdap = dependencyManagement.importedProperties["spring-ldap.version"]
-def vSwagger = dependencyManagement.importedProperties["swagger.version"]
-def vCommonsConfiguration = dependencyManagement.importedProperties["commons-configuration.version"]
-def vCommonsCollections = dependencyManagement.importedProperties["commons-collections.version"]
-def vCommonsIo = dependencyManagement.importedProperties["commons-io.version"]
-def vCommonsLang3 = dependencyManagement.importedProperties["commons-lang3.version"]
-def vReflections = dependencyManagement.importedProperties["reflections.version"]
-def vServlet = dependencyManagement.importedProperties["servlet-api.version"]
-def vStratum = dependencyManagement.importedProperties["stratum.version"]
-def vJgit= dependencyManagement.importedProperties["eclipse-jgit.version"]
 
 configurations {
     all*.exclude group: 'avalon-framework'
@@ -106,67 +81,71 @@ configurations {
     all*.exclude group: 'fulcrum'
 }
 
+dependencyManagement.imports {
+    mavenBom "org.nrg:parent:1.7.6-rsnademo-SNAPSHOT"
+}
+
 dependencies {
-    annotationProcessor("org.nrg:framework:${project.version}") {
+    annotationProcessor("org.nrg:framework") {
         exclude group: "*"
     }
 
     implementation gradleApi()
     implementation localGroovy()
 
-    implementation("org.nrg.xnat:xnat-data-models:${vXnatDataModels}") {
+    implementation("org.nrg.xnat:xnat-data-models") {
         exclude group: "*"
     }
-    implementation("org.nrg.xdat.build:xdat-data-builder:${vXdatDataBuilder}") {
+    implementation("org.nrg.xdat.build:xdat-data-builder") {
         exclude group: "*"
     }
-    implementation("org.nrg.xdat:core:${vXdat}") {
+    implementation("org.nrg.xdat:core") {
         exclude group: "*"
     }
-    implementation("org.nrg:config:${vConfig}") {
+    implementation("org.nrg:config") {
         exclude group: "*"
     }
-    implementation("org.nrg:prefs:${vPrefs}") {
+    implementation("org.nrg:prefs") {
         exclude group: "*"
     }
-    implementation("org.nrg:mail:${vMail}") {
+    implementation("org.nrg:mail") {
         exclude group: "*"
     }
-    implementation("org.nrg:notify:${vNotify}") {
+    implementation("org.nrg:notify") {
         exclude group: "*"
     }
-    implementation("org.nrg:framework:${vFramework}") {
+    implementation("org.nrg:framework") {
         exclude group: "*"
     }
 
-    implementation "org.eclipse.jgit:org.eclipse.jgit:${vJgit}"
-    implementation "org.reflections:reflections:${vReflections}"
-    implementation "org.apache.commons:commons-lang3:${vCommonsLang3}"
+    implementation "org.eclipse.jgit:org.eclipse.jgit"
+    implementation "org.reflections:reflections"
+    implementation "org.apache.commons:commons-lang3"
 
-    runtime "javax.servlet:javax.servlet-api:${vServlet}"
-    runtime "org.springframework:spring-aop:${vSpring}"
-    runtime "org.springframework:spring-beans:${vSpring}"
-    runtime "org.springframework:spring-context-support:${vSpring}"
-    runtime "org.springframework:spring-context:${vSpring}"
-    runtime "org.springframework:spring-core:${vSpring}"
-    runtime "org.springframework:spring-jdbc:${vSpring}"
-    runtime "org.springframework:spring-jms:${vSpring}"
-    runtime "org.springframework:spring-messaging:${vSpring}"
-    runtime "org.springframework:spring-orm:${vSpring}"
-    runtime "org.springframework:spring-oxm:${vSpring}"
-    runtime "org.springframework:spring-tx:${vSpring}"
-    runtime "org.springframework:spring-web:${vSpring}"
-    runtime "org.springframework:spring-webmvc:${vSpring}"
+    runtime "javax.servlet:javax.servlet-api"
+    runtime "org.springframework:spring-aop"
+    runtime "org.springframework:spring-beans"
+    runtime "org.springframework:spring-context-support"
+    runtime "org.springframework:spring-context"
+    runtime "org.springframework:spring-core"
+    runtime "org.springframework:spring-jdbc"
+    runtime "org.springframework:spring-jms"
+    runtime "org.springframework:spring-messaging"
+    runtime "org.springframework:spring-orm"
+    runtime "org.springframework:spring-oxm"
+    runtime "org.springframework:spring-tx"
+    runtime "org.springframework:spring-web"
+    runtime "org.springframework:spring-webmvc"
 
-    runtime "io.springfox:springfox-swagger2:${vSwagger}"
-    runtime "io.springfox:springfox-swagger-ui:${vSwagger}"
+    runtime "io.springfox:springfox-swagger2"
+    runtime "io.springfox:springfox-swagger-ui"
 
-    runtime "org.springframework.security:spring-security-acl:${vSpringSecurity}"
-    runtime "org.springframework.security:spring-security-aspects:${vSpringSecurity}"
-    runtime "org.springframework.security:spring-security-config:${vSpringSecurity}"
-    runtime "org.springframework.security:spring-security-ldap:${vSpringSecurity}"
-    runtime "org.springframework.security:spring-security-taglibs:${vSpringSecurity}"
-    runtime "org.springframework.ldap:spring-ldap-core:${vSpringLdap}"
+    runtime "org.springframework.security:spring-security-acl"
+    runtime "org.springframework.security:spring-security-aspects"
+    runtime "org.springframework.security:spring-security-config"
+    runtime "org.springframework.security:spring-security-ldap"
+    runtime "org.springframework.security:spring-security-taglibs"
+    runtime "org.springframework.ldap:spring-ldap-core"
 
     runtime "com.fasterxml.jackson.core:jackson-annotations"
     runtime "com.fasterxml.jackson.core:jackson-core"
@@ -175,10 +154,10 @@ dependencies {
     runtime "com.fasterxml.jackson.datatype:jackson-datatype-guava"
     runtime "com.fasterxml.jackson.datatype:jackson-datatype-hibernate4"
 
-    runtime "commons-configuration:commons-configuration:${vCommonsConfiguration}"
-    runtime "commons-collections:commons-collections:${vCommonsCollections}"
-    runtime "commons-io:commons-io:${vCommonsIo}"
-    runtime("stratum:stratum:${vStratum}") {
+    runtime "commons-configuration:commons-configuration"
+    runtime "commons-collections:commons-collections"
+    runtime "commons-io:commons-io"
+    runtime("stratum:stratum") {
         exclude group: "*"
     }
 
@@ -247,9 +226,7 @@ task javadocJar(type: Jar, dependsOn: javadoc) {
 
 publishing {
     publications {
-        mavenJava(MavenPublication) {
-            from components.java
-
+        pluginMaven(MavenPublication) {
             artifact sourceJar {
                 classifier "sources"
             }
