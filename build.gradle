@@ -1,7 +1,7 @@
 /*
  * xnat-data-builder: build.gradle
  * XNAT http://www.xnat.org
- * Copyright (c) 2017, Washington University School of Medicine
+ * Copyright (c) 2019, Washington University School of Medicine
  * All Rights Reserved
  *
  * Released under the Simplified BSD.
@@ -20,7 +20,7 @@ plugins {
 }
 
 group "org.nrg.xnat.build"
-version "1.7.6-SNAPSHOT"
+version "1.7.6"
 
 repositories {
     mavenLocal()
@@ -263,7 +263,7 @@ publishing {
                 root.appendNode('name', 'Gradle XNAT plugin')
                 root.appendNode('description', 'Gradle plugin supporting code generation and integration of the core XNAT web application and XNAT modules.')
                 root.appendNode('url', 'https://bitbucket.org/xnatdev/xnat-data-builder')
-                root.appendNode('inceptionYear', '2016')
+                root.appendNode('inceptionYear', '2019')
 
                 def scm = root.appendNode('scm')
                 scm.appendNode('url', 'https://bitbucket.org/xnatdev/xnat-data-builder')
