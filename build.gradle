@@ -1,7 +1,7 @@
 /*
  * xnat-data-builder: build.gradle
- * XNAT http://www.xnat.org
- * Copyright (c) 2019, Washington University School of Medicine
+ * XNAT https://www.xnat.org
+ * Copyright (c) 2020, Washington University School of Medicine
  * All Rights Reserved
  *
  * Released under the Simplified BSD.
@@ -10,17 +10,16 @@
 plugins {
     id "groovy"
     id "java-gradle-plugin"
-    id "maven"
     id "maven-publish"
     id "jacoco"
     id "idea"
     id "eclipse"
-    id "io.spring.dependency-management" version "1.0.8.RELEASE"
+    id "io.spring.dependency-management" version "1.0.9.RELEASE"
     id "com.gradle.plugin-publish" version "0.10.1"
 }
 
 group "org.nrg.xnat.build"
-version "1.7.6"
+version "1.7.7-SNAPSHOT"
 
 repositories {
     mavenLocal()
@@ -263,7 +262,7 @@ publishing {
                 root.appendNode('name', 'Gradle XNAT plugin')
                 root.appendNode('description', 'Gradle plugin supporting code generation and integration of the core XNAT web application and XNAT modules.')
                 root.appendNode('url', 'https://bitbucket.org/xnatdev/xnat-data-builder')
-                root.appendNode('inceptionYear', '2019')
+                root.appendNode('inceptionYear', '2016')
 
                 def scm = root.appendNode('scm')
                 scm.appendNode('url', 'https://bitbucket.org/xnatdev/xnat-data-builder')
@@ -272,7 +271,7 @@ publishing {
 
                 def license = root.appendNode('licenses').appendNode('license')
                 license.appendNode('name', 'Simplified BSD 2-Clause License')
-                license.appendNode('url', 'http://xnat.org/about/license.php')
+                license.appendNode('url', 'https://xnat.org/about/license.php')
                 license.appendNode('distribution', 'repo')
 
                 def developers = root.appendNode('developers')
@@ -298,9 +297,9 @@ publishing {
                 password propertyWithDefault('repoPassword', 'password')
             }
             if (project.version.endsWith('-SNAPSHOT')) {
-                url "http://nrgxnat.jfrog.io/nrgxnat/libs-snapshot-local"
+                url "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot-local"
             } else {
-                url "http://nrgxnat.jfrog.io/nrgxnat/libs-release-local"
+                url "https://nrgxnat.jfrog.io/nrgxnat/libs-release-local"
             }
         }
     }
