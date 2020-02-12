@@ -19,7 +19,7 @@ plugins {
 }
 
 group "org.nrg.xnat.build"
-version "1.7.7-SNAPSHOT"
+version "1.7.7-ML-SNAPSHOT"
 
 repositories {
     mavenLocal()
@@ -35,13 +35,16 @@ repositories {
     }
 }
 
-sourceCompatibility = 1.7
-targetCompatibility = 1.7
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
 
 dependencyManagement.imports {
     mavenBom "org.nrg:parent:${project.version}"
 }
 
+// Importing versions and specifying them explicitly is required because the dependency
+// resolution doesn't work when this is imported as a plugin, i.e. versions won't resolve
+// when this plugin is called by another build.
 def vXnatDataModels = dependencyManagement.importedProperties["xnat-data-models.version"]
 def vXdatDataBuilder = dependencyManagement.importedProperties["xdat-data-builder.version"]
 def vXdat = dependencyManagement.importedProperties["xdat.version"]
@@ -53,6 +56,7 @@ def vFramework = dependencyManagement.importedProperties["nrg.framework.version"
 def vSpring = dependencyManagement.importedProperties["spring-framework.version"]
 def vSpringSecurity = dependencyManagement.importedProperties["spring-security.version"]
 def vSpringLdap = dependencyManagement.importedProperties["spring-ldap.version"]
+def vJackson = dependencyManagement.importedProperties["jackson.version"]
 def vSwagger = dependencyManagement.importedProperties["swagger.version"]
 def vCommonsConfiguration = dependencyManagement.importedProperties["commons-configuration.version"]
 def vCommonsCollections = dependencyManagement.importedProperties["commons-collections.version"]
@@ -106,7 +110,7 @@ configurations {
 }
 
 dependencies {
-    annotationProcessor("org.nrg:framework:${project.version}") {
+    annotationProcessor("org.nrg:framework:${vFramework}") {
         exclude group: "*"
     }
 
@@ -167,12 +171,12 @@ dependencies {
     runtime "org.springframework.security:spring-security-taglibs:${vSpringSecurity}"
     runtime "org.springframework.ldap:spring-ldap-core:${vSpringLdap}"
 
-    runtime "com.fasterxml.jackson.core:jackson-annotations"
-    runtime "com.fasterxml.jackson.core:jackson-core"
-    runtime "com.fasterxml.jackson.core:jackson-databind"
-    runtime "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml"
-    runtime "com.fasterxml.jackson.datatype:jackson-datatype-guava"
-    runtime "com.fasterxml.jackson.datatype:jackson-datatype-hibernate4"
+    runtime "com.fasterxml.jackson.core:jackson-annotations:${vJackson}"
+    runtime "com.fasterxml.jackson.core:jackson-core:${vJackson}"
+    runtime "com.fasterxml.jackson.core:jackson-databind:${vJackson}"
+    runtime "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${vJackson}"
+    runtime "com.fasterxml.jackson.datatype:jackson-datatype-guava:${vJackson}"
+    runtime "com.fasterxml.jackson.datatype:jackson-datatype-hibernate4:${vJackson}"
 
     runtime "commons-configuration:commons-configuration:${vCommonsConfiguration}"
     runtime "commons-collections:commons-collections:${vCommonsCollections}"
@@ -246,9 +250,7 @@ task javadocJar(type: Jar, dependsOn: javadoc) {
 
 publishing {
     publications {
-        mavenJava(MavenPublication) {
-            from components.java
-
+        pluginMaven(MavenPublication) {
             artifact sourceJar {
                 classifier "sources"
             }
