@@ -17,6 +17,7 @@ import org.eclipse.jgit.transport.RemoteConfig
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.api.tasks.TaskAction
+import org.gradle.api.tasks.Input
 import org.nrg.framework.exceptions.NrgServiceError
 import org.nrg.framework.exceptions.NrgServiceRuntimeException
 import org.nrg.xnat.utils.PropertyReader
@@ -66,6 +67,7 @@ class XnatPluginInfoTask extends DefaultTask {
         properties."xnat.plugin.build.version" = project.version
     }
 
+    @Input
     def PropertyReader getPluginProperties() {
         def File xnatMetaInfFolder = Paths.get(project.buildDir.absolutePath, "classes", "main", "META-INF", "xnat").toFile()
         def List<String> pluginProperties = []
