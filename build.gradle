@@ -110,35 +110,35 @@ configurations {
 
 dependencies {
     annotationProcessor("org.nrg:framework:${vFramework}") {
-        exclude group: "*"
+        transitive = false
     }
 
     implementation gradleApi()
     implementation localGroovy()
 
     implementation("org.nrg.xnat:xnat-data-models:${vXnatDataModels}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg.xdat.build:xdat-data-builder:${vXdatDataBuilder}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg.xdat:core:${vXdat}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg:config:${vConfig}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg:prefs:${vPrefs}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg:mail:${vMail}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg:notify:${vNotify}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg:framework:${vFramework}") {
-        exclude group: "*"
+        transitive = false
     }
 
     implementation "org.eclipse.jgit:org.eclipse.jgit:${vJgit}"
