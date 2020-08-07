@@ -11,6 +11,7 @@ package org.nrg.xnat.plugins
 
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.UnknownTaskException
 import org.gradle.api.plugins.JavaPlugin
 import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.tasks.compile.JavaCompile
@@ -35,20 +36,23 @@ class XnatDataBuilderPlugin implements Plugin<Project> {
             }
         }
 
-        // Set the primary compileJava task to depend on generate source.
-        (project.tasks.getByName("compileJava") as JavaCompile).with {
-            dependsOn dataBuilder
-            doLast {
-                pluginInfo
+        try {
+            // Set the primary compileJava task to depend on generate source.
+            (project.tasks.getByName("compileJava") as JavaCompile).with {
+                dependsOn dataBuilder
+                doLast {
+                    pluginInfo
+                }
             }
-        }
 
-
-        // Set the primary jar task to trigger bean jar task.
-        (project.tasks.getByName("jar") as Jar).with {
-            dependsOn beanJar
-            // Add "-plugin" to the output jar name if it's not already there.
-            baseName = "${project.name}${project.name.endsWith("-plugin") ? "" : "-plugin"}"
+            // Set the primary jar task to trigger bean jar task.
+            (project.tasks.getByName("jar") as Jar).with {
+                dependsOn beanJar
+                // Add "-plugin" to the output jar name if it's not already there.
+                archiveBaseName.set "${project.name}${project.name.endsWith("-plugin") ? "" : "-plugin"}"
+            }
+        } catch (UnknownTaskException e) {
+            // Ignore this, just means there's no compilation task.
         }
     }
 
