@@ -42,6 +42,9 @@ dependencyManagement.imports {
     mavenBom "org.nrg:parent:${project.version}"
 }
 
+// Importing versions and specifying them explicitly is required because the dependency
+// resolution doesn't work when this is imported as a plugin, i.e. versions won't resolve
+// when this plugin is called by another build.
 def vXnatDataModels = dependencyManagement.importedProperties["xnat-data-models.version"]
 def vXdatDataBuilder = dependencyManagement.importedProperties["xdat-data-builder.version"]
 def vXdat = dependencyManagement.importedProperties["xdat.version"]
@@ -63,79 +66,79 @@ def vReflections = dependencyManagement.importedProperties["reflections.version"
 def vServlet = dependencyManagement.importedProperties["servlet-api.version"]
 def vJgit= dependencyManagement.importedProperties["eclipse-jgit.version"]
 
-configurations {
-    all*.exclude group: 'avalon-framework'
-    all*.exclude group: 'avalon-logkit'
-    all*.exclude group: 'com.metaparadigm'
-    all*.exclude group: 'com.sun.mail'
-    all*.exclude group: 'excalibur-component'
-    all*.exclude group: 'excalibur-instrument'
-    all*.exclude group: 'excalibur-logger'
-    all*.exclude group: 'excalibur-pool'
-    all*.exclude group: 'fop'
-    all*.exclude group: 'geronimo-spec'
-    all*.exclude group: 'hsqldb'
-    all*.exclude group: 'imagej'
-    all*.exclude group: 'jamon'
-    all*.exclude group: 'jakarta-regexp'
-    all*.exclude group: 'org.apache.geronimo.specs'
-    all*.exclude group: 'velocity'
-    all*.exclude group: 'xmlrpc'
-    all*.exclude group: 'ant', module: 'ant'
-    all*.exclude group: 'commons-email', module: 'commons-email'
-    all*.exclude group: 'edu.ucar', module: 'netcdf'
-    all*.exclude group: 'javax.jms', module: 'jms'
-    all*.exclude group: 'javax.mail', module: 'mail'
-    all*.exclude group: 'javax.servlet', module: 'servlet-api'
-    all*.exclude group: 'javax.sql', module: 'jdbc-stdext'
-    all*.exclude group: 'javax.transaction', module: 'jta'
-    all*.exclude group: 'jdbc', module: 'jdbc'
-    all*.exclude group: 'jms', module: 'jms'
-    all*.exclude group: 'jython', module: 'jython'
-    all*.exclude group: 'org.codehaus.groovy', module: 'groovy-all'
-    all*.exclude group: 'org.nrg', module: 'nrg'
-    all*.exclude group: 'net.sf.saxon', module: 'saxon'
-    all*.exclude group: 'stax', module: 'stax-api'
-    all*.exclude group: 'xerces'
-    all*.exclude group: 'xml-apis', module: 'xml-apis'
-    all*.exclude module: 'commons-beanutils-core'
-    all*.exclude module: 'log4j-slf4j-impl'
-    all*.exclude module: 'pipelineCNDAXNAT'
-    all*.exclude module: 'slf4j-simple'
-    all*.exclude group: 'fulcrum'
+configurations.all {
+    exclude group: 'avalon-framework'
+    exclude group: 'avalon-logkit'
+    exclude group: 'com.metaparadigm'
+    exclude group: 'com.sun.mail'
+    exclude group: 'excalibur-component'
+    exclude group: 'excalibur-instrument'
+    exclude group: 'excalibur-logger'
+    exclude group: 'excalibur-pool'
+    exclude group: 'fop'
+    exclude group: 'geronimo-spec'
+    exclude group: 'hsqldb'
+    exclude group: 'imagej'
+    exclude group: 'jamon'
+    exclude group: 'jakarta-regexp'
+    exclude group: 'org.apache.geronimo.specs'
+    exclude group: 'velocity'
+    exclude group: 'xmlrpc'
+    exclude group: 'ant', module: 'ant'
+    exclude group: 'commons-email', module: 'commons-email'
+    exclude group: 'edu.ucar', module: 'netcdf'
+    exclude group: 'javax.jms', module: 'jms'
+    exclude group: 'javax.mail', module: 'mail'
+    exclude group: 'javax.servlet', module: 'servlet-api'
+    exclude group: 'javax.sql', module: 'jdbc-stdext'
+    exclude group: 'javax.transaction', module: 'jta'
+    exclude group: 'jdbc', module: 'jdbc'
+    exclude group: 'jms', module: 'jms'
+    exclude group: 'jython', module: 'jython'
+    exclude group: 'org.codehaus.groovy', module: 'groovy-all'
+    exclude group: 'org.nrg', module: 'nrg'
+    exclude group: 'net.sf.saxon', module: 'saxon'
+    exclude group: 'stax', module: 'stax-api'
+    exclude group: 'xerces'
+    exclude group: 'xml-apis', module: 'xml-apis'
+    exclude module: 'commons-beanutils-core'
+    exclude module: 'log4j-slf4j-impl'
+    exclude module: 'pipelineCNDAXNAT'
+    exclude module: 'slf4j-simple'
+    exclude group: 'fulcrum'
 }
 
 dependencies {
-    annotationProcessor("org.nrg:framework:${project.version}") {
-        exclude group: "*"
+    annotationProcessor("org.nrg:framework:${vFramework}") {
+        transitive = false
     }
 
     implementation gradleApi()
     implementation localGroovy()
 
     implementation("org.nrg.xnat:xnat-data-models:${vXnatDataModels}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg.xdat.build:xdat-data-builder:${vXdatDataBuilder}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg.xdat:core:${vXdat}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg:config:${vConfig}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg:prefs:${vPrefs}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg:mail:${vMail}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg:notify:${vNotify}") {
-        exclude group: "*"
+        transitive = false
     }
     implementation("org.nrg:framework:${vFramework}") {
-        exclude group: "*"
+        transitive = false
     }
 
     implementation "org.eclipse.jgit:org.eclipse.jgit:${vJgit}"
