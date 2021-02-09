@@ -8,5 +8,5 @@ class XnatDataBuilderExtension {
 
     /** The version of XNAT dependencies to use. */
     // TODO: Figure out how to get this from the build instead of hard-coding it.
-    String version = "1.8.0"
+    String version = "1.8.1-SNAPSHOT"
 }
