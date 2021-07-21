@@ -51,17 +51,17 @@ class XnatDataBuilderPlugin implements Plugin<Project> {
                 // Add "-plugin" to the output jar name if it's not already there.
                 archiveBaseName.set "${project.name}${project.name.endsWith("-plugin") ? "" : "-plugin"}"
             }
-        } catch (UnknownTaskException e) {
+        } catch (UnknownTaskException ignored) {
             // Ignore this, just means there's no compilation task.
         }
     }
 
     @SuppressWarnings("UnstableApiUsage")
-    private void addFrameworkDependency(Project project) {
+    private static void addFrameworkDependency(Project project) {
         boolean atLeastGradle4_6 = GradleVersion.version(project.gradle.gradleVersion) >= GradleVersion.version('4.6')
         if (atLeastGradle4_6) {
             [JavaPlugin.ANNOTATION_PROCESSOR_CONFIGURATION_NAME, JavaPlugin.TEST_ANNOTATION_PROCESSOR_CONFIGURATION_NAME].each { configurationName ->
-                project.dependencies.add(configurationName, "org.nrg:framework:${project.xnatDataBuilder.version}")
+                project.dependencies.add(configurationName, "org.nrg:framework:${project.xnatDataBuilderExtension.version}")
             }
         }
     }

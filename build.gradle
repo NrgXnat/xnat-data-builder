@@ -61,45 +61,45 @@ def vServlet = dependencyManagement.importedProperties["servlet-api.version"]
 def vJgit= dependencyManagement.importedProperties["eclipse-jgit.version"]
 
 configurations.all {
-    exclude group: 'avalon-framework'
-    exclude group: 'avalon-logkit'
-    exclude group: 'com.metaparadigm'
-    exclude group: 'com.sun.mail'
-    exclude group: 'excalibur-component'
-    exclude group: 'excalibur-instrument'
-    exclude group: 'excalibur-logger'
-    exclude group: 'excalibur-pool'
-    exclude group: 'fop'
-    exclude group: 'geronimo-spec'
-    exclude group: 'hsqldb'
-    exclude group: 'imagej'
-    exclude group: 'jamon'
-    exclude group: 'jakarta-regexp'
-    exclude group: 'org.apache.geronimo.specs'
-    exclude group: 'velocity'
-    exclude group: 'xmlrpc'
-    exclude group: 'ant', module: 'ant'
-    exclude group: 'commons-email', module: 'commons-email'
-    exclude group: 'edu.ucar', module: 'netcdf'
-    exclude group: 'javax.jms', module: 'jms'
-    exclude group: 'javax.mail', module: 'mail'
-    exclude group: 'javax.servlet', module: 'servlet-api'
-    exclude group: 'javax.sql', module: 'jdbc-stdext'
-    exclude group: 'javax.transaction', module: 'jta'
-    exclude group: 'jdbc', module: 'jdbc'
-    exclude group: 'jms', module: 'jms'
-    exclude group: 'jython', module: 'jython'
-    exclude group: 'org.codehaus.groovy', module: 'groovy-all'
-    exclude group: 'org.nrg', module: 'nrg'
-    exclude group: 'net.sf.saxon', module: 'saxon'
-    exclude group: 'stax', module: 'stax-api'
-    exclude group: 'xerces'
-    exclude group: 'xml-apis', module: 'xml-apis'
-    exclude module: 'commons-beanutils-core'
-    exclude module: 'log4j-slf4j-impl'
-    exclude module: 'pipelineCNDAXNAT'
-    exclude module: 'slf4j-simple'
-    exclude group: 'fulcrum'
+    exclude group: "avalon-framework"
+    exclude group: "avalon-logkit"
+    exclude group: "com.metaparadigm"
+    exclude group: "com.sun.mail"
+    exclude group: "excalibur-component"
+    exclude group: "excalibur-instrument"
+    exclude group: "excalibur-logger"
+    exclude group: "excalibur-pool"
+    exclude group: "fop"
+    exclude group: "geronimo-spec"
+    exclude group: "hsqldb"
+    exclude group: "imagej"
+    exclude group: "jamon"
+    exclude group: "jakarta-regexp"
+    exclude group: "org.apache.geronimo.specs"
+    exclude group: "velocity"
+    exclude group: "xmlrpc"
+    exclude group: "ant", module: "ant"
+    exclude group: "commons-email", module: "commons-email"
+    exclude group: "edu.ucar", module: "netcdf"
+    exclude group: "javax.jms", module: "jms"
+    exclude group: "javax.mail", module: "mail"
+    exclude group: "javax.servlet", module: "servlet-api"
+    exclude group: "javax.sql", module: "jdbc-stdext"
+    exclude group: "javax.transaction", module: "jta"
+    exclude group: "jdbc", module: "jdbc"
+    exclude group: "jms", module: "jms"
+    exclude group: "jython", module: "jython"
+    exclude group: "org.codehaus.groovy", module: "groovy-all"
+    exclude group: "org.nrg", module: "nrg"
+    exclude group: "net.sf.saxon", module: "saxon"
+    exclude group: "stax", module: "stax-api"
+    exclude group: "xerces"
+    exclude group: "xml-apis", module: "xml-apis"
+    exclude module: "commons-beanutils-core"
+    exclude module: "log4j-slf4j-impl"
+    exclude module: "pipelineCNDAXNAT"
+    exclude module: "slf4j-simple"
+    exclude group: "fulcrum"
 }
 
 dependencies {
@@ -207,9 +207,9 @@ jacoco {
 
 jacocoTestReport {
     reports {
-        xml.enabled = false
-        csv.enabled = false
-        html.destination file("${buildDir}/jacocoHtml")
+        xml.required = false
+        csv.required = false
+        html.required = true
     }
 }
 
@@ -234,48 +234,41 @@ publishing {
 
             pom.withXml {
                 def root = asNode()
-                root.appendNode('name', 'Gradle XNAT plugin')
-                root.appendNode('description', 'Gradle plugin supporting code generation and integration of the core XNAT web application and XNAT modules.')
-                root.appendNode('url', 'https://bitbucket.org/xnatdev/xnat-data-builder')
-                root.appendNode('inceptionYear', '2016')
+                root.appendNode("name", "Gradle XNAT plugin")
+                root.appendNode("description", "Gradle plugin supporting code generation and integration of the core XNAT web application and XNAT modules.")
+                root.appendNode("url", "https://bitbucket.org/xnatdev/xnat-data-builder")
+                root.appendNode("inceptionYear", "2016")
 
-                def scm = root.appendNode('scm')
-                scm.appendNode('url', 'https://bitbucket.org/xnatdev/xnat-data-builder')
-                scm.appendNode('connection', 'scm:https://bitbucket.org/xnatdev/xnat-data-builder.git')
-                scm.appendNode('developerConnection', 'scm:git://bitbucket.org/xnatdev/xnat-data-builder.git')
+                def scm = root.appendNode("scm")
+                scm.appendNode("url", "https://bitbucket.org/xnatdev/xnat-data-builder")
+                scm.appendNode("connection", "scm:https://bitbucket.org/xnatdev/xnat-data-builder.git")
+                scm.appendNode("developerConnection", "scm:git://bitbucket.org/xnatdev/xnat-data-builder.git")
 
-                def license = root.appendNode('licenses').appendNode('license')
-                license.appendNode('name', 'Simplified BSD 2-Clause License')
-                license.appendNode('url', 'https://xnat.org/about/license.php')
-                license.appendNode('distribution', 'repo')
+                def license = root.appendNode("licenses").appendNode("license")
+                license.appendNode("name", "Simplified BSD 2-Clause License")
+                license.appendNode("url", "https://xnat.org/about/license.php")
+                license.appendNode("distribution", "repo")
 
-                def developers = root.appendNode('developers')
-                def rherrick = developers.appendNode('developer')
-                rherrick.appendNode('id', 'rherrick')
-                rherrick.appendNode('name', 'Rick Herrick')
-                rherrick.appendNode('email', 'jrherrick@wustl.edu')
+                def developers = root.appendNode("developers")
+                def rherrick = developers.appendNode("developer")
+                rherrick.appendNode("id", "rherrick")
+                rherrick.appendNode("name", "Rick Herrick")
+                rherrick.appendNode("email", "jrherrick@wustl.edu")
 
-                def tolsen = developers.appendNode('developer')
-                tolsen.appendNode('id', 'timolsen23')
-                tolsen.appendNode('name', 'Tim Olsen')
-                tolsen.appendNode('email', 'tim@deck5consulting.com')
+                def tolsen = developers.appendNode("developer")
+                tolsen.appendNode("id", "timolsen23")
+                tolsen.appendNode("name", "Tim Olsen")
+                tolsen.appendNode("email", "tim@radiologics.com")
             }
         }
     }
 
     repositories {
         maven {
-            if (project.version.endsWith('-SNAPSHOT')) {
-                url "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot-local"
-            } else {
-                url "https://nrgxnat.jfrog.io/nrgxnat/libs-release-local"
-            }
+            url "https://nrgxnat.jfrog.io/nrgxnat/libs-${project.version.endsWith("-SNAPSHOT") ? "snapshot" : "release"}"
             // The value for name must match <id> in ~/.m2/settings.xml
             name = "XNAT_Artifactory"
         }
     }
 }
 
-def propertyWithDefault(String name, Object value) {
-    hasProperty(name) ? property(name) : value
-}
