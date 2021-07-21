@@ -14,8 +14,8 @@ plugins {
     id "jacoco"
     id "idea"
     id "eclipse"
-    id "io.spring.dependency-management" version "1.0.9.RELEASE"
-    id "com.gradle.plugin-publish" version "0.12.0"
+    id "io.spring.dependency-management" version "1.0.11.RELEASE"
+    id "com.gradle.plugin-publish" version "0.15.0"
     id "net.linguica.maven-settings" version "0.5"
 }
 
@@ -24,16 +24,9 @@ version "1.8.3-SNAPSHOT"
 
 repositories {
     mavenLocal()
-    jcenter()
+    maven { url "https://nrgxnat.jfrog.io/nrgxnat/libs-release" }
+    maven { url "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot" }
     mavenCentral()
-    maven {
-        url "https://nrgxnat.jfrog.io/nrgxnat/libs-release"
-        name "XNAT Release Repository"
-    }
-    maven {
-        url "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot"
-        name "XNAT Snapshot Repository"
-    }
 }
 
 sourceCompatibility = 1.8
