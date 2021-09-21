@@ -1,13 +1,13 @@
 /*
- * xnat-data-builder: org.nrg.xnat.plugins.XnatDataBuilderPlugin
- * XNAT http://www.xnat.org
- * Copyright (c) 2017, Washington University School of Medicine
+ * xnat-data-builder: org.nrg.xnat.build.XnatDataBuilderPlugin
+ * XNAT https://www.xnat.org
+ * Copyright (c) 2021, Washington University School of Medicine
  * All Rights Reserved
  *
  * Released under the Simplified BSD.
  */
 
-package org.nrg.xnat.plugins
+package org.nrg.xnat.build
 
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -18,7 +18,8 @@ import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.util.GradleVersion
 import org.nrg.xdat.build.tasks.XdatDataBuilderBeanJarTask
 import org.nrg.xdat.build.tasks.XdatDataBuilderGenerateSourceTask
-import org.nrg.xnat.tasks.XnatPluginInfoTask
+import org.nrg.xnat.build.extensions.XnatDataBuilderExtension
+import org.nrg.xnat.build.tasks.XnatPluginInfoTask
 
 class XnatDataBuilderPlugin implements Plugin<Project> {
     void apply(Project project) {

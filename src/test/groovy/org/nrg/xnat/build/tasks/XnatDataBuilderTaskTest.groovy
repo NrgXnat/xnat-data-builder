@@ -1,17 +1,17 @@
 /*
- * xnat-data-builder: org.nrg.xnat.tasks.XnatDataBuilderTaskTest
- * XNAT http://www.xnat.org
- * Copyright (c) 2017, Washington University School of Medicine
+ * xnat-data-builder: org.nrg.xnat.build.tasks.XnatDataBuilderTaskTest
+ * XNAT https://www.xnat.org
+ * Copyright (c) 2021, Washington University School of Medicine
  * All Rights Reserved
  *
  * Released under the Simplified BSD.
  */
 
-package org.nrg.xnat.tasks
+package org.nrg.xnat.build.tasks
 
 import org.junit.Test
 import org.nrg.xdat.build.tasks.XdatDataBuilderGenerateSourceTask
-import org.nrg.xnat.common.XnatDataBuilderTest
+import org.nrg.xnat.build.XnatDataBuilderTest
 
 import static org.junit.Assert.assertTrue
 

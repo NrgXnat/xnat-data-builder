@@ -1,7 +1,7 @@
 /*
  * xnat-data-builder: build.gradle
  * XNAT https://www.xnat.org
- * Copyright (c) 2020, Washington University School of Medicine
+ * Copyright (c) 2021, Washington University School of Medicine
  * All Rights Reserved
  *
  * Released under the Simplified BSD.
@@ -178,11 +178,26 @@ dependencies {
     testImplementation "junit:junit"
 }
 
+task generatePluginMetadata {
+   ext {
+      metadataProperties = file("$buildDir/generated/xnat-data-builder-metadata.properties")
+   } 
+   outputs.file metadataProperties
+   doLast {
+      mkdir metadataProperties.parentFile
+      metadataProperties.text = "version=${project.version}" 
+   } 
+} 
+
+processResources {
+   from files(generatePluginMetadata) 
+} 
+
 gradlePlugin {
     plugins {
         xnatDataBuilderPlugin {
             id = "org.nrg.xnat.build.xnat-data-builder"
-            implementationClass = "org.nrg.xnat.plugins.XnatDataBuilderPlugin"
+            implementationClass = "org.nrg.xnat.build.XnatDataBuilderPlugin"
         }
     }
 }
@@ -195,7 +210,7 @@ pluginBundle {
     plugins {
         xnatDataBuilderPlugin {
             id = "org.nrg.xnat.build.xnat-data-builder"
-            displayName = "XNAT Gradle plugin"
+            displayName = "XNAT Data Builder Gradle plugin"
             tags = ["gradle", "xnat"]
         }
     }

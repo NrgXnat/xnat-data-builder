@@ -1,13 +1,13 @@
 /*
- * xnat-data-builder: org.nrg.xnat.tasks.XnatPluginInfoTask
- * XNAT http://www.xnat.org
- * Copyright (c) 2017, Washington University School of Medicine
+ * xnat-data-builder: org.nrg.xnat.build.tasks.XnatPluginInfoTask
+ * XNAT https://www.xnat.org
+ * Copyright (c) 2021, Washington University School of Medicine
  * All Rights Reserved
  *
  * Released under the Simplified BSD.
  */
 
-package org.nrg.xnat.tasks
+package org.nrg.xnat.build.tasks
 
 import groovy.transform.Memoized
 import org.eclipse.jgit.api.Git
@@ -20,7 +20,7 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.Input
 import org.nrg.framework.exceptions.NrgServiceError
 import org.nrg.framework.exceptions.NrgServiceRuntimeException
-import org.nrg.xnat.utils.PropertyReader
+import org.nrg.xnat.build.utils.PropertyReader
 
 import java.nio.file.Paths
 

@@ -1,18 +1,18 @@
 /*
- * xnat-data-builder: org.nrg.xnat.utils.PropertyReader
- * XNAT http://www.xnat.org
- * Copyright (c) 2017, Washington University School of Medicine
+ * xnat-data-builder: org.nrg.xnat.build.utils.PropertyReader
+ * XNAT https://www.xnat.org
+ * Copyright (c) 2021, Washington University School of Medicine
  * All Rights Reserved
  *
  * Released under the Simplified BSD.
  */
 
-package org.nrg.xnat.utils
+package org.nrg.xnat.build.utils
 
 /**
  * This code was taken directly from Pawel Oczadly as posted at:
  *
- * http://paweloczadly.github.io/dev/2014/09/23/groovy-reading-and-writing-to-properties-file
+ * https://paweloczadly.github.io/dev/2014/09/23/groovy-reading-and-writing-to-properties-file
  *
  * It's a very slick implementation and should be pulled in core Groovy, I think! Many thanks
  * to Pawel. - Rick
