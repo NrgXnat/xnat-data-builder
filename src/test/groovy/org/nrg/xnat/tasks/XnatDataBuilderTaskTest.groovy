@@ -10,7 +10,7 @@
 package org.nrg.xnat.tasks
 
 import org.junit.Test
-import org.nrg.xdat.tasks.XdatDataBuilderGenerateSourceTask
+import org.nrg.xdat.build.tasks.XdatDataBuilderGenerateSourceTask
 import org.nrg.xnat.common.XnatDataBuilderTest
 
 import static org.junit.Assert.assertTrue

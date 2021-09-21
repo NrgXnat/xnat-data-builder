@@ -16,8 +16,8 @@ import org.gradle.api.plugins.JavaPlugin
 import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.util.GradleVersion
-import org.nrg.xdat.tasks.XdatDataBuilderBeanJarTask
-import org.nrg.xdat.tasks.XdatDataBuilderGenerateSourceTask
+import org.nrg.xdat.build.tasks.XdatDataBuilderBeanJarTask
+import org.nrg.xdat.build.tasks.XdatDataBuilderGenerateSourceTask
 import org.nrg.xnat.tasks.XnatPluginInfoTask
 
 class XnatDataBuilderPlugin implements Plugin<Project> {
