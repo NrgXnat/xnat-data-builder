@@ -20,7 +20,7 @@ plugins {
 }
 
 group "org.nrg.xnat.build"
-version "1.8.4-SNAPSHOT"
+version "1.8.4-R2X-SNAPSHOT"
 
 repositories {
     mavenLocal()
