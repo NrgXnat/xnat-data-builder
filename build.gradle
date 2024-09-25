@@ -20,7 +20,7 @@ plugins {
 }
 
 group "org.nrg.xnat.build"
-version "1.8.10"
+version "1.9.0-RC-SNAPSHOT"
 
 repositories {
     mavenLocal()
@@ -169,7 +169,7 @@ dependencies {
     runtimeOnly "com.fasterxml.jackson.core:jackson-databind:${vJackson}"
     runtimeOnly "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${vJackson}"
     runtimeOnly "com.fasterxml.jackson.datatype:jackson-datatype-guava:${vJackson}"
-    runtimeOnly "com.fasterxml.jackson.datatype:jackson-datatype-hibernate4:${vJackson}"
+    runtimeOnly "com.fasterxml.jackson.datatype:jackson-datatype-hibernate5:${vJackson}"
 
     runtimeOnly "commons-configuration:commons-configuration:${vCommonsConfiguration}"
     runtimeOnly "commons-collections:commons-collections:${vCommonsCollections}"
