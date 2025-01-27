@@ -17,6 +17,8 @@ plugins {
     id "io.spring.dependency-management" version "1.0.11.RELEASE"
     id "com.gradle.plugin-publish" version "1.3.0"
     id "net.linguica.maven-settings" version "0.5"
+    id("org.openrewrite.rewrite") version("6.24.0")
+
 }
 
 group "org.nrg.xnat.build"
@@ -103,6 +105,8 @@ configurations.all {
 }
 
 dependencies {
+    rewrite("org.openrewrite.recipe:rewrite-migrate-java:2.26.0")   
+
     annotationProcessor("org.nrg:framework:${vFramework}") {
         transitive = false
     }
@@ -178,6 +182,11 @@ dependencies {
     testImplementation "junit:junit"
 }
 
+rewrite {
+    activeRecipe("org.openrewrite.java.migrate.UpgradeToJava21")
+    exportDatatables = true
+}
+
 task generatePluginMetadata {
    ext {
       metadataProperties = file("$buildDir/generated/xnat-data-builder-metadata.properties")
@@ -228,18 +237,34 @@ jacocoTestReport {
     }
 }
 
-task sourceJar(type: Jar, dependsOn: classes) {
-    from sourceSets.main.allSource
+java {
+    withJavadocJar()
+    withSourcesJar()
 }
 
-task javadocJar(type: Jar, dependsOn: javadoc) {
-    from javadoc.destinationDir
+
+jar {
+    dependsOn test
+    enabled = true
+    // manifest {
+    //     from extManifest
+    // }
 }
+
+
+// task sourceJar(type: Jar, dependsOn: classes) {
+//     from sourceSets.main.allSource
+// }
+
+// task javadocJar(type: Jar, dependsOn: javadoc) {
+//     from javadoc.destinationDir
+// }
 
 publishing {
     publications {
         mavenJava(MavenPublication) {
             from components.java
+            // artifact Jar
 
             pom.withXml {
                 def root = asNode()
