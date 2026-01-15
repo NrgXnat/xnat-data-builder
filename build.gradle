@@ -15,12 +15,12 @@ plugins {
     id "idea"
     id "eclipse"
     id "io.spring.dependency-management" version "1.0.11.RELEASE"
-    id "com.gradle.plugin-publish" version "0.15.0"
+    id "com.gradle.plugin-publish" version "1.3.0"
     id "net.linguica.maven-settings" version "0.5"
 }
 
 group "org.nrg.xnat.build"
-version "1.9.4-SNAPSHOT"
+version "1.10.0-RC-SNAPSHOT"
 
 repositories {
     mavenLocal()
@@ -29,8 +29,8 @@ repositories {
     mavenCentral()
 }
 
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
+sourceCompatibility = 21
+targetCompatibility = 21
 
 dependencyManagement.imports {
     mavenBom "org.nrg:parent:${project.version}"
@@ -202,20 +202,6 @@ gradlePlugin {
     }
 }
 
-pluginBundle {
-    website = "https://bitbucket.org/xnatdev/xnat-data-builder"
-    vcsUrl = "https://bitbucket.org/xnatdev/xnat-data-builder.git"
-    description = "Gradle plugin supporting code generation and integration of the core XNAT web application and XNAT modules."
-
-    plugins {
-        xnatDataBuilderPlugin {
-            id = "org.nrg.xnat.build.xnat-data-builder"
-            displayName = "XNAT Data Builder Gradle plugin"
-            tags = ["gradle", "xnat"]
-        }
-    }
-}
-
 jacoco {
     toolVersion dependencyManagement.importedProperties["jacoco.version"] as String
 }
@@ -228,24 +214,21 @@ jacocoTestReport {
     }
 }
 
-task sourceJar(type: Jar, dependsOn: classes) {
-    from sourceSets.main.allSource
+java {
+    withJavadocJar()
+    withSourcesJar()
 }
 
-task javadocJar(type: Jar, dependsOn: javadoc) {
-    from javadoc.destinationDir
+
+jar {
+    dependsOn test
+    enabled = true
 }
 
 publishing {
     publications {
-        pluginMaven(MavenPublication) {
-            artifact sourceJar {
-                classifier "sources"
-            }
-
-            artifact javadocJar {
-                classifier "javadoc"
-            }
+        mavenJava(MavenPublication) {
+            from components.java
 
             pom.withXml {
                 def root = asNode()
